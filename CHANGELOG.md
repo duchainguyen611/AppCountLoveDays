@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] — 2026-12-01 — Phase 3–7
+
+### Added
+- Phase 3: memory/journal, event, goal editors on Firestore; author-only edit/delete; versioned memory updates; photo upload to private Storage with thumbnails, album grid and zoomable viewer; content + storage rules and tests.
+- Phase 4: `sendInteraction` (idempotent, rate limited, FCM with loc-key), inbox, received-interaction effect; FCM device registration; local morning/night/event/milestone notifications from `NotificationPlanner`.
+- Phase 5: widgets (home + lock screen) from an App Group snapshot; Face ID app lock with app-switcher cover; JSON export; account deletion.
+- V2: Love Jar, Daily Question, streak check-in (server-enforced secrecy), badges, Special Mode banner, Year Together stories, Live Activity countdown, Apple Watch companion (separate target).
+- CI: newest Xcode, error annotations readable without admin rights, watch build step.
+
+### Fixed (from CI)
+- `TogetherBreakdown` public initializer; missing backslash in an environment key path; main-actor default argument.
+
 ## [Unreleased] — 2026-12-01 — Phase 2 (auth & pairing)
 
 ### Added

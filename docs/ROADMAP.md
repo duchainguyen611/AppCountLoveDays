@@ -1,60 +1,46 @@
 # Roadmap — Our Days
 
-Nguồn: [Our_Days_Project_Specification.md](../Our_Days_Project_Specification.md) §16. Trạng thái cập nhật: 01/12/2026.
+Nguồn: [Our_Days_Project_Specification.md](../Our_Days_Project_Specification.md) §16. Cập nhật: 01/12/2026.
 
-Ký hiệu: ✅ xong và đã kiểm chứng · 🟡 xong phần code, **chưa build/chạy được** (thiếu macOS/Xcode) · ⏳ chưa làm · 🔒 cần người dùng/owner
+Ký hiệu: ✅ đã kiểm chứng bằng test chạy thật · 🟡 đã viết code, **chưa kiểm chứng biên dịch/chạy iOS** · 🔒 cần chủ dự án
 
-## Phase 0 — Nền tảng dự án
+> Swift chỉ được biên dịch trên CI GitHub (macOS). Máy phát triển là Windows. Trạng thái biên dịch iOS
+> mới nhất: xem tab **Actions** của repo; README ghi lần chạy gần nhất mình đã đọc được.
 
-| Hạng mục | Trạng thái |
-|---|---|
-| Repository Git, cấu trúc thư mục theo §10.1 | ✅ |
-| Project Xcode (XcodeGen `ios/project.yml`), iOS 17+, vi là ngôn ngữ chính | 🟡 cần `xcodegen generate` trên Mac |
-| Swift Package `OurDaysCore` (logic thuần, test được bằng `swift test`) | 🟡 |
-| Firebase skeleton: `firebase.json`, Rules deny-all, functions rỗng | ✅ (chưa có project Firebase) |
-| Tạo Firebase project dev/staging/prod, Apple Developer, bundle ID, Team ID | 🔒 |
-| Figma | 🔒 chưa có file |
-| CI GitHub Actions (macOS runner) | 🟡 file workflow có, chưa từng chạy |
+## Kiểm chứng tự động hiện có
 
-**Exit criteria:** build skeleton trên Mac; design tokens chốt → *chưa đạt phần build* (cần Mac).
+| Bộ kiểm tra | Nơi chạy | Kết quả gần nhất |
+|---|---|---|
+| Backend: typecheck, **41 test** (ghép đôi, tương tác, xóa tài khoản, V2), build | Windows + CI | ✅ |
+| Firestore + Storage Rules tests (emulator) | CI (Ubuntu + Java) | ✅ cho Phase 2; bộ test Phase 3–V2 chờ lần chạy mới |
+| `OurDaysCore` `swift test` | CI macOS | ✅ cho Phase 0–1; test mới (planner, widget, V2) chờ lần chạy mới |
+| Biên dịch app iOS + ViewModel tests + UI tests | CI macOS | 🟡 đang sửa lỗi biên dịch theo từng lần chạy |
+| Localization (378 key vi/en) + WCAG AA (10 palette) | Windows + CI | ✅ |
 
-## Phase 1 — Design foundation + mock UI
+## Phase 0–1 — Nền tảng, design system, mock UI · 🟡 (Core ✅)
+XcodeGen, `OurDaysCore`, 10 palette AA, component, điều hướng 5 vị trí, Home/Memories/Us/Profile.
 
-| Hạng mục | Trạng thái |
-|---|---|
-| Design tokens (màu, spacing, radius, typography), 8 theme + theme mặc định Light/Dark | 🟡 code; ✅ tương phản WCAG AA kiểm bằng `scripts/check-contrast.mjs` |
-| Component: PrimaryButton, SecondaryButton, LoveCounterView, CoupleAvatar, CountdownCard, MemoryCard, GoalRow, InteractionTile, EmptyState, ErrorState, LoadingSkeleton, SettingsRow, ThemePicker, Toast | 🟡 |
-| Điều hướng 5 vị trí: Home · Memories · + · Us · Profile; + mở sheet, giữ tab cũ; NavigationStack riêng từng tab | 🟡 |
-| Home (bộ đếm, cột mốc, sự kiện tới, tương tác nhanh, kỷ niệm gần đây, trạng thái chưa ghép/tương lai/lỗi) | 🟡 |
-| Memories: Timeline nhóm theo tháng, Album placeholder, Lịch tháng | 🟡 |
-| Us: tương tác (6 loại), Goals (tiến độ, lọc, hoàn tác, rollback), Inbox | 🟡 |
-| Profile/Settings: Cá nhân hóa, Thông báo (lưu riêng từng máy), Trợ năng | 🟡 |
-| Localization vi/en, kiểm tra key bằng `scripts/check-localization.mjs` | ✅ |
-| Mock (in-memory) repositories + SampleData chỉ trong DEBUG | 🟡 |
-| Unit test: `OurDaysCoreTests` (đếm ngày, cột mốc, 29/2, cuối tháng, DST, timezone), ViewModel tests, UI test điều hướng | 🟡 đã viết, **chưa chạy**; giá trị kỳ vọng của Core được kiểm chéo bằng bản port JS |
+## Phase 2 — Auth, onboarding, ghép đôi · backend ✅, iOS 🟡
+Sign in with Apple → Firebase Auth; mã 6 ký tự/QR, TTL 15', HMAC, rate limit, transaction; deep link `ourdays://pair`.
 
-**Exit criteria:** component, 5 vị trí navigation, Light/Dark, preview → *đạt về code, cần xác nhận bằng Xcode Previews/Simulator trên Mac.*
+## Phase 3 — Nội dung chung · backend rules 🟡(CI), iOS 🟡
+Tạo/sửa/xóa kỷ niệm & nhật ký (tác giả), sự kiện, mục tiêu (ai cũng tick); version chống ghi đè;
+ảnh: nén, Storage riêng tư, pending→ready, thumbnail cache, xem toàn màn hình. Video: ⏳ (xem DECISIONS D-27).
 
-## Phase 2 — Auth, onboarding, pairing, Home thật
+## Phase 4 — Tương tác & thông báo · backend ✅, iOS 🟡
+`sendInteraction` (idempotent, rate limit, FCM loc-key, dọn token hỏng); inbox; hiệu ứng nhận tương tác;
+thông báo sáng/tối riêng từng máy bằng `NotificationPlanner` (✅ test logic) + `UNCalendarNotificationTrigger`.
 
-| Hạng mục | Trạng thái |
-|---|---|
-| Callable functions: `createCoupleSpace`, `createInvite`, `cancelInvite`, `previewInvite`, `requestPair`, `cancelPairRequest`, `approvePair`, `rejectPair`, `unlinkCouple` | ✅ typecheck + build; logic có **25 test pass** (`npm test`) |
-| Mã 6 ký tự/TTL 15'/dùng 1 lần, token QR 256-bit, chỉ lưu HMAC, rate limit, transaction, idempotent, race | ✅ có test |
-| Firestore Rules (`users`, `devices`, `couples`, `pairRequests`, backend-only collections) + indexes + TTL | 🟡 viết xong; test Rules (A, B, outsider, đã hủy ghép, ẩn danh) **chưa chạy** — cần Java; CI sẽ chạy |
-| iOS: onboarding 3 trang, Sign in with Apple (nonce), `SessionStore` điều hướng gốc | 🟡 |
-| iOS: chọn tạo / nhập mã / dùng một mình, thiết lập ngày yêu, tạo mã + QR + đếm ngược, quét QR, xác nhận hai chiều, hiệu ứng ghép đôi, hủy ghép, đăng xuất | 🟡 |
-| iOS: `FirebaseAuthService`, `FirebasePairingRepository` (callables + listeners), `FirestoreCoupleRepository`, App Check | 🟡 chỉ dùng khi có `GoogleService-Info.plist` |
-| Unit test iOS cho ViewModel ghép đôi + SessionStore | 🟡 viết xong, chưa chạy |
-| Mở deep link từ Camera hệ thống | ⏳ (D-23) |
-| Firebase project dev, Sign in with Apple capability, App Attest, Blaze, `INVITE_HMAC_KEY` | 🔒 chủ dự án |
+## Phase 5 — Widget, Face ID, dữ liệu · 🟡
+Widget Small/Medium/Large + Lock Screen; App Group snapshot (không token); Face ID + che app switcher;
+xuất JSON; xóa tài khoản (callable `deleteAccount`).
 
-- **Acceptance:** hai UID ghép được; cả hai thấy cùng ngày yêu; outsider bị từ chối; counter + rules có test.
-  → Logic backend ✅; nghiệm thu đầu-cuối trên 2 iPhone **chưa thể** (cần Mac, Firebase project, Apple Developer).
+## Phase 6–7 — V2 · backend ✅, iOS 🟡
+Love Jar (thân thư chỉ backend đọc tới ngày mở), Daily Question (mở khi cả hai trả lời), Streak (tự nguyện),
+huy hiệu, Special Mode, Year Together, Live Activity (Dynamic Island), Apple Watch (target riêng, chưa nhúng).
 
-## Phase 3 — Memories, album, editor, calendar, goals (CRUD thật, media, offline)
-## Phase 4 — Tương tác (FCM/APNs), local notifications sáng/tối, Settings
-## Phase 5 — Widget, Face ID, quyền riêng tư, export/delete, polish → nghiệm thu V1 trên 2 iPhone
-## Phase 6–7 — V2 (chỉ bắt đầu khi V1 ổn định)
-
-Chi tiết tiêu chí từng phase: xem §14–§16 của đặc tả.
+## Việc chỉ chủ dự án làm được 🔒
+- Apple Developer: Team ID, bundle ID thật, App Group thật, capability Sign in with Apple, Push, App Attest.
+- Firebase project dev/prod, `GoogleService-Info.plist`, APNs key cho FCM, `INVITE_HMAC_KEY`, gói Blaze + budget alert.
+- Nghiệm thu V1 trên **hai iPhone thật** (§14) — không thể làm trên CI.
+- Duyệt các mục **[cần duyệt]** trong [DECISIONS.md](DECISIONS.md), chính sách retention, quyền riêng tư, App Store.

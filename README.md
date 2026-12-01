@@ -10,7 +10,7 @@
 - Quyết định & giả định: [docs/DECISIONS.md](docs/DECISIONS.md)
 - Thay đổi: [CHANGELOG.md](CHANGELOG.md)
 
-**Trạng thái:** Phase 0–1 xong về code; Phase 2 (đăng nhập, ghép đôi) có backend đã test và UI iOS.
+**Trạng thái:** đã viết code cho toàn bộ V1 (Phase 0–5) và V2 (Phase 6–7). Backend đã test; app iOS đang được sửa lỗi biên dịch trên CI. Chi tiết: [docs/ROADMAP.md](docs/ROADMAP.md).
 Mã Swift **chưa được biên dịch** — được viết trên Windows, không có Xcode. Xem phần "Đã kiểm chứng gì".
 Backend: xem [firebase/README.md](firebase/README.md).
 
@@ -70,12 +70,13 @@ node scripts/check-contrast.mjs       # mọi cặp chữ/nền trong 10 palette
 
 | Kiểm tra | Kết quả |
 |---|---|
-| `node scripts/check-localization.mjs` | ✅ 239 key, vi + en đầy đủ |
-| `firebase/functions`: `npm run typecheck`, `npm test`, `npm run build` | ✅ 25/25 test logic ghép đôi pass, build OK |
+| `node scripts/check-localization.mjs` | ✅ 378 key, vi + en đầy đủ |
+| `firebase/functions`: `npm run typecheck`, `npm test`, `npm run build` | ✅ 41/41 test (ghép đôi, tương tác, xóa tài khoản, V2), build OK |
 | `node scripts/check-contrast.mjs` | ✅ 10 palette đạt ≥ 4.5:1 |
 | Giá trị kỳ vọng trong `OurDaysCoreTests` (185 ngày, 6 tháng 1 ngày, 200 ngày = 16/12/2026, 1 năm = 30/05/2027, cuối tháng, DST New York, ISO weekday) | ✅ kiểm chéo bằng bản port JS của cùng thuật toán |
-| Biên dịch Swift, `swift test`, `xcodebuild test`, Xcode Previews | ❌ **chưa chạy** — cần macOS |
-| Firestore Rules tests (emulator) | ❌ chưa chạy local — cần Java; job `functions` trong CI sẽ chạy |
+| `swift test` (OurDaysCore) trên CI macOS | ✅ (Phase 0–1); test mới chờ CI |
+| Biên dịch app iOS trên CI | 🟡 đang sửa lỗi theo từng lần chạy |
+| Firestore Rules tests (emulator) | ✅ trên CI (Phase 2); bộ mới chờ CI |
 
 ## Firebase
 

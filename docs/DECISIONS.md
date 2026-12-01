@@ -30,6 +30,10 @@ Mục đánh dấu **[cần duyệt]** cần chủ dự án xác nhận trước
 | D-23 | Deep link `ourdays://pair?t=…` mới được **tạo và quét trong app**; mở link từ Camera hệ thống chưa xử lý | Universal link cần domain (§11.1); nhập tay/quét trong app là fallback | Thêm `.onOpenURL` sau |
 | D-25 | Nội dung chung (V1): cả hai thành viên **đọc** mọi thứ; chỉ **tác giả** sửa/xóa kỷ niệm, sự kiện, album, media của mình; **ai cũng** đánh dấu hoàn thành / mở lại mục tiêu. Kỷ niệm có `version` tăng 1 mỗi lần sửa để chặn ghi đè | Đặc tả §5.4 đề xuất "chỉ tác giả sửa/xóa"; §5.7 "tick hoàn thành cập nhật hai máy" | `firestore.rules` **[cần duyệt]** |
 | D-26 | Media: ảnh JPEG/HEIC/PNG, video MP4/MOV, tối đa **200 MB** (thumbnail ≤ 2 MB), file bất biến, không có URL tải công khai | §12 yêu cầu giới hạn size/MIME; con số chưa chốt (§19) | `storage.rules` **[cần duyệt]** |
+| D-27 | V1 tải **ảnh** (JPEG ≤ 2048px, thumbnail 400px); **video chưa hỗ trợ tải lên** dù Rules đã cho phép MIME video | Giảm rủi ro khi chưa build được trên thiết bị | Thêm luồng video + phát | 
+| D-28 | V2 làm cùng lúc với V1 theo yêu cầu "làm hết dự án" của chủ dự án (đặc tả §16 khuyên làm sau V1) | Yêu cầu trực tiếp ưu tiên hơn đề xuất (§18) | Ẩn qua `FeatureFlags.loveLetter` |
+| D-29 | Apple Watch là target riêng, **chưa nhúng** vào app iOS; Live Activity chỉ cho sự kiện còn ≤ 8 giờ | Nhúng watch cần bundle ID/ký thật; iOS giới hạn Live Activity 8 giờ | Thêm dependency watch vào target iOS |
+| D-30 | Thư tình rút lại = đánh dấu đã mở + xóa nội dung (không xóa document) | Giữ lịch sử nhất quán cho người nhận | `V2Service.deleteLetter` |
 | D-24 | Bản live (có `GoogleService-Info.plist`): Auth + ghép đôi + couple dùng Firebase; kỷ niệm/sự kiện/mục tiêu/tương tác vẫn rỗng (in-memory) tới Phase 3–4 | Làm từng phase | `AppContainer.live()` |
 
 ## Chưa quyết (cần trước các phase sau)
