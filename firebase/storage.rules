@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Phase 0/1: DENY EVERYTHING. Phase 3 adds couples/{coupleId}/media/{mediaId}/{file}
+// with membership, uploader, size and MIME checks (spec §12, §13).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

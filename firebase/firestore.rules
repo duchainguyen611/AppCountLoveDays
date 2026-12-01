@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Phase 0/1: DENY EVERYTHING. No client may read or write until the rules for each
+// collection are written together with their emulator tests (spec §13, §18.5).
+// Planned in Phase 2: users/{uid} (owner only), couples/{coupleId} (active members read;
+// memberIds/status only via Cloud Functions), invitations & pairRequests (backend only).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

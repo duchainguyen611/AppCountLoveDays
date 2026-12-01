@@ -1,0 +1,13 @@
+{
+  "name": "ourdays-functions",
+  "private": true,
+  "description": "Cloud Functions for Our Days (pairing, interactions, account). Implemented from Phase 2.",
+  "main": "lib/index.js",
+  "engines": { "node": "22" },
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"No backend tests yet (Phase 2)\""
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

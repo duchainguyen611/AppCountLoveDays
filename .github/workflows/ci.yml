@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    name: Localization & contrast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-localization.mjs
+      - run: node scripts/check-contrast.mjs
+
+  ios:
+    name: Build & test (iOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Core package tests
+        run: swift test --package-path ios/Packages/OurDaysCore
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+      - name: App tests
+        working-directory: ios
+        run: |
+          xcodebuild test \
+            -project OurDays.xcodeproj \
+            -scheme OurDays \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            CODE_SIGNING_ALLOWED=NO

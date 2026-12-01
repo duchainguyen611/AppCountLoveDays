@@ -1,0 +1,203 @@
+/* Our Days — Tiếng Việt (ngôn ngữ phát triển chính). Kiểm tra bằng: node scripts/check-localization.mjs */
+
+/* App */
+"app.name" = "Our Days ♡";
+"app.slogan" = "Every day is a love story";
+
+/* Tabs */
+"tab.home" = "Trang chủ";
+"tab.memories" = "Kỷ niệm";
+"tab.create" = "Tạo mới";
+"tab.us" = "Chúng mình";
+"tab.profile" = "Cá nhân";
+
+/* Common */
+"common.continue" = "Tiếp tục";
+"common.cancel" = "Hủy";
+"common.close" = "Đóng";
+"common.retry" = "Thử lại";
+"common.loading" = "Đang tải";
+"common.seeAll" = "Xem tất cả";
+"common.undo" = "Hoàn tác";
+"common.comingSoon" = "Sắp có";
+"common.comingSoon.phase %lld" = "Tính năng này đang được phát triển (Phase %lld). Bản phát hành sẽ ẩn mục này cho tới khi hoàn thành.";
+
+/* Home */
+"home.counter.since %@" = "Bên nhau từ %@";
+"home.counter.unit" = "ngày yêu nhau";
+"home.counter.tagline" = "Thêm một ngày có nhau…";
+"home.breakdown.d %lld" = "%lld ngày";
+"home.breakdown.md %lld %lld" = "%1$lld tháng %2$lld ngày";
+"home.breakdown.ymd %lld %lld %lld" = "%1$lld năm %2$lld tháng %3$lld ngày";
+"home.notSetUp.title" = "Bắt đầu câu chuyện của hai bạn";
+"home.notSetUp.message" = "Thiết lập ngày bắt đầu yêu để bắt đầu đếm từng ngày bên nhau.";
+"home.future.title" = "Sắp tới ngày đặc biệt";
+"home.future.message %lld" = "Ngày bắt đầu yêu ở tương lai. Còn %lld ngày nữa bộ đếm sẽ bắt đầu.";
+"home.invite.title" = "Mời người ấy cùng tham gia";
+"home.invite.message" = "Bạn vẫn đếm ngày được một mình. Ghép đôi để cùng lưu kỷ niệm và gửi yêu thương.";
+"home.invite.cta" = "Tạo mã mời";
+"home.sendLove" = "Gửi yêu thương";
+"home.recent" = "Khoảnh khắc gần đây";
+
+/* Counter detail & milestones */
+"counter.detail.title" = "Hành trình của chúng mình";
+"counter.detail.start" = "Ngày bắt đầu";
+"counter.detail.days" = "Số ngày bên nhau";
+"counter.detail.breakdown" = "Tương đương";
+"counter.detail.upcoming" = "Cột mốc sắp tới";
+"counter.detail.convention" = "Ngày bắt đầu được tính là ngày 0. Số ngày tính theo lịch và múi giờ chung của cặp đôi.";
+"milestone.days %lld" = "Cột mốc %lld ngày";
+"milestone.anniversary %lld" = "Kỷ niệm %lld năm";
+"countdown.daysLeft %lld" = "còn %lld ngày";
+"countdown.today" = "Hôm nay!";
+
+/* Memories */
+"memories.segment.label" = "Chế độ xem";
+"memories.segment.timeline" = "Dòng thời gian";
+"memories.segment.album" = "Album";
+"memories.segment.calendar" = "Lịch";
+"memories.month %lld %@" = "Tháng %1$lld, %2$@";
+"memories.empty.title" = "Mọi câu chuyện đều bắt đầu từ một khoảnh khắc";
+"memories.empty.message" = "Hãy lưu lại kỷ niệm đầu tiên của hai bạn.";
+"album.empty.title" = "Chưa có ảnh hoặc video";
+"album.placeholderNotice" = "Ảnh minh họa tạm thời — tải ảnh thật sẽ có ở Phase 3.";
+
+/* Calendar */
+"calendar.today" = "Hôm nay";
+"calendar.previousMonth" = "Tháng trước";
+"calendar.nextMonth" = "Tháng sau";
+"calendar.hasItems" = "Có sự kiện hoặc kỷ niệm";
+"calendar.nothing" = "Không có sự kiện hay kỷ niệm trong ngày này.";
+"calendar.weekday.mon" = "T2";
+"calendar.weekday.tue" = "T3";
+"calendar.weekday.wed" = "T4";
+"calendar.weekday.thu" = "T5";
+"calendar.weekday.fri" = "T6";
+"calendar.weekday.sat" = "T7";
+"calendar.weekday.sun" = "CN";
+
+/* Events */
+"event.kind.birthday" = "Sinh nhật";
+"event.kind.anniversary" = "Kỷ niệm";
+"event.kind.date" = "Buổi hẹn";
+"event.kind.custom" = "Sự kiện";
+
+/* Create */
+"create.title" = "Tạo mới";
+"create.memory" = "Kỷ niệm";
+"create.media" = "Ảnh / Video";
+"create.event" = "Sự kiện";
+"create.goal" = "Mục tiêu";
+"create.letter" = "Thư tình";
+"create.journal" = "Nhật ký";
+"create.empty" = "Sắp có thêm nhiều cách lưu giữ kỷ niệm";
+
+/* Us & interactions */
+"us.daysTogether %lld" = "%lld ngày bên nhau";
+"interaction.loveYou" = "Gửi lời yêu";
+"interaction.hug" = "Gửi một cái ôm";
+"interaction.missYou" = "Nhớ người ấy";
+"interaction.kiss" = "Gửi nụ hôn";
+"interaction.goodMorning" = "Chào buổi sáng";
+"interaction.goodNight" = "Chúc ngủ ngon";
+"interaction.short.loveYou" = "Tim";
+"interaction.short.hug" = "Ôm";
+"interaction.short.missYou" = "Nhớ";
+"interaction.short.kiss" = "Hôn";
+"interaction.short.goodMorning" = "Chúc sáng";
+"interaction.short.goodNight" = "Ngủ ngon";
+"interaction.state.sending" = "Đang gửi";
+"interaction.state.sent" = "Đã gửi";
+"interaction.state.failed" = "Gửi lỗi, chạm để thử lại";
+"interaction.toast.sent" = "Đã gửi yêu thương ♡";
+"inbox.title" = "Hộp yêu thương";
+"inbox.empty" = "Chưa có lời yêu thương nào";
+
+/* Goals */
+"goal.title" = "Mục tiêu chung";
+"goal.progress %lld %lld" = "%1$lld/%2$lld hoàn thành";
+"goal.filter.label" = "Lọc mục tiêu";
+"goal.filter.all" = "Tất cả";
+"goal.filter.open" = "Chưa xong";
+"goal.filter.done" = "Hoàn thành";
+"goal.empty.title" = "Chưa có mục tiêu nào";
+"goal.empty.message" = "Cùng nhau viết ra điều đầu tiên hai bạn muốn làm nhé.";
+"goal.state.done" = "Đã hoàn thành";
+"goal.state.open" = "Chưa hoàn thành";
+"goal.category.travel" = "Du lịch";
+"goal.category.food" = "Ăn uống";
+"goal.category.experience" = "Trải nghiệm";
+"goal.category.entertainment" = "Giải trí";
+"goal.category.future" = "Tương lai";
+
+/* Moods */
+"mood.love" = "Yêu thương";
+"mood.happy" = "Vui vẻ";
+"mood.calm" = "Bình yên";
+"mood.excited" = "Hào hứng";
+"mood.nostalgic" = "Bồi hồi";
+
+/* Settings */
+"settings.section.account" = "Tài khoản";
+"settings.section.couple" = "Cặp đôi";
+"settings.section.more" = "Khác";
+"settings.section.app" = "Ứng dụng";
+"settings.account" = "Hồ sơ & tài khoản";
+"settings.couple" = "Ghép đôi & ngày yêu";
+"settings.widget" = "Widget";
+"settings.security" = "Bảo mật & Face ID";
+"settings.data" = "Dữ liệu & bộ nhớ";
+"settings.personalization" = "Cá nhân hóa";
+"settings.notifications" = "Thông báo";
+"settings.accessibility" = "Trợ năng";
+"settings.accessibility.footer" = "Rung phản hồi nhẹ khi chạm bộ đếm hoặc hoàn thành mục tiêu.";
+"settings.haptics" = "Rung phản hồi";
+"settings.theme" = "Giao diện";
+"settings.appearance" = "Chế độ sáng/tối";
+"settings.appearance.system" = "Hệ thống";
+"settings.appearance.light" = "Sáng";
+"settings.appearance.dark" = "Tối";
+"settings.appearance.lockedByTheme" = "Giao diện này có bảng màu cố định nên luôn dùng một chế độ sáng/tối.";
+"settings.version" = "Phiên bản";
+"settings.privacyPromise" = "Our Days không theo dõi hoạt động điện thoại, trạng thái online hay ứng dụng bạn đang dùng. Chỉ những gì bạn chủ động chia sẻ mới được gửi tới người ấy.";
+
+/* Themes */
+"theme.ourDays" = "Our Days";
+"theme.sweetLove" = "Sweet Love";
+"theme.lavenderDream" = "Lavender Dream";
+"theme.warmBeige" = "Warm Beige";
+"theme.midnightLove" = "Midnight Love";
+"theme.oceanTogether" = "Ocean Together";
+"theme.matchaCouple" = "Matcha Couple";
+"theme.cherryBlossom" = "Cherry Blossom";
+"theme.pureMinimal" = "Pure Minimal";
+
+/* Notifications */
+"notif.section.daily" = "Thông báo hằng ngày";
+"notif.section.other" = "Thông báo khác";
+"notif.section.preview" = "Xem trước nội dung";
+"notif.morning" = "Chào buổi sáng";
+"notif.night" = "Chúc ngủ ngon";
+"notif.time" = "Giờ thông báo";
+"notif.content" = "Nội dung";
+"notif.content.auto" = "Tự động";
+"notif.events" = "Kỷ niệm & sinh nhật";
+"notif.milestones" = "Cột mốc";
+"notif.interactions" = "Tương tác từ người yêu";
+"notif.sound" = "Âm thanh";
+"notif.footer.perDevice" = "Cài đặt này chỉ áp dụng trên iPhone này và không thay đổi giờ của người ấy.";
+"notif.footer.phase" = "Lựa chọn đã được lưu. Việc lên lịch thông báo thật sẽ được bật ở Phase 4.";
+"notif.preview.morning" = "Chào buổi sáng, tình yêu! ☀️ Hôm nay lại là một ngày tuyệt vời để yêu thương nhau.";
+"notif.preview.night" = "Chúc ngủ ngon, tình yêu! 🌙 Thêm một ngày bên nhau đã khép lại.";
+
+/* Errors */
+"error.generic" = "Đã có lỗi xảy ra. Vui lòng thử lại.";
+"error.notPaired" = "Hãy ghép đôi với người ấy để gửi yêu thương.";
+"error.offline" = "Không có kết nối mạng. Vui lòng thử lại khi có mạng.";
+"error.rateLimited" = "Bạn gửi hơi nhanh, đợi một chút rồi thử lại nhé.";
+"error.notFound" = "Không tìm thấy nội dung.";
+
+/* Accessibility */
+"a11y.counter %lld %@" = "%1$lld ngày yêu nhau, bắt đầu từ %2$@. Chạm để xem chi tiết.";
+"a11y.mediaCount %lld" = "%lld ảnh hoặc video";
+"a11y.goal.toggleHint" = "Chạm để đổi trạng thái hoàn thành";

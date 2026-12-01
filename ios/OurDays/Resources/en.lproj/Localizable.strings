@@ -1,0 +1,204 @@
+/* Our Days — English (secondary). Check with: node scripts/check-localization.mjs
+   TODO: move count strings to a String Catalog / stringsdict for proper plurals. */
+
+/* App */
+"app.name" = "Our Days ♡";
+"app.slogan" = "Every day is a love story";
+
+/* Tabs */
+"tab.home" = "Home";
+"tab.memories" = "Memories";
+"tab.create" = "Create";
+"tab.us" = "Us";
+"tab.profile" = "Profile";
+
+/* Common */
+"common.continue" = "Continue";
+"common.cancel" = "Cancel";
+"common.close" = "Close";
+"common.retry" = "Try again";
+"common.loading" = "Loading";
+"common.seeAll" = "See all";
+"common.undo" = "Undo";
+"common.comingSoon" = "Coming soon";
+"common.comingSoon.phase %lld" = "This feature is in development (Phase %lld). Release builds hide it until it is finished.";
+
+/* Home */
+"home.counter.since %@" = "Together since %@";
+"home.counter.unit" = "days in love";
+"home.counter.tagline" = "One more day together…";
+"home.breakdown.d %lld" = "%lld days";
+"home.breakdown.md %lld %lld" = "%1$lld months %2$lld days";
+"home.breakdown.ymd %lld %lld %lld" = "%1$lld years %2$lld months %3$lld days";
+"home.notSetUp.title" = "Start your story";
+"home.notSetUp.message" = "Set the day you started dating to begin counting every day together.";
+"home.future.title" = "A special day is coming";
+"home.future.message %lld" = "Your start date is in the future. The counter begins in %lld days.";
+"home.invite.title" = "Invite your partner";
+"home.invite.message" = "You can count days on your own. Pair up to share memories and send love.";
+"home.invite.cta" = "Create invite code";
+"home.sendLove" = "Send love";
+"home.recent" = "Recent moments";
+
+/* Counter detail & milestones */
+"counter.detail.title" = "Our journey";
+"counter.detail.start" = "Start date";
+"counter.detail.days" = "Days together";
+"counter.detail.breakdown" = "That is";
+"counter.detail.upcoming" = "Upcoming milestones";
+"counter.detail.convention" = "The start date counts as day 0. Days follow the calendar in the couple's shared timezone.";
+"milestone.days %lld" = "%lld-day milestone";
+"milestone.anniversary %lld" = "%lld-year anniversary";
+"countdown.daysLeft %lld" = "%lld days left";
+"countdown.today" = "Today!";
+
+/* Memories */
+"memories.segment.label" = "View";
+"memories.segment.timeline" = "Timeline";
+"memories.segment.album" = "Album";
+"memories.segment.calendar" = "Calendar";
+"memories.month %lld %@" = "Month %1$lld, %2$@";
+"memories.empty.title" = "Every story starts with a moment";
+"memories.empty.message" = "Save your first memory together.";
+"album.empty.title" = "No photos or videos yet";
+"album.placeholderNotice" = "Placeholder artwork — real photo upload arrives in Phase 3.";
+
+/* Calendar */
+"calendar.today" = "Today";
+"calendar.previousMonth" = "Previous month";
+"calendar.nextMonth" = "Next month";
+"calendar.hasItems" = "Has events or memories";
+"calendar.nothing" = "No events or memories on this day.";
+"calendar.weekday.mon" = "Mon";
+"calendar.weekday.tue" = "Tue";
+"calendar.weekday.wed" = "Wed";
+"calendar.weekday.thu" = "Thu";
+"calendar.weekday.fri" = "Fri";
+"calendar.weekday.sat" = "Sat";
+"calendar.weekday.sun" = "Sun";
+
+/* Events */
+"event.kind.birthday" = "Birthday";
+"event.kind.anniversary" = "Anniversary";
+"event.kind.date" = "Date";
+"event.kind.custom" = "Event";
+
+/* Create */
+"create.title" = "Create";
+"create.memory" = "Memory";
+"create.media" = "Photo / Video";
+"create.event" = "Event";
+"create.goal" = "Goal";
+"create.letter" = "Love letter";
+"create.journal" = "Journal";
+"create.empty" = "More ways to keep memories are coming";
+
+/* Us & interactions */
+"us.daysTogether %lld" = "%lld days together";
+"interaction.loveYou" = "Love you";
+"interaction.hug" = "Send a hug";
+"interaction.missYou" = "Miss you";
+"interaction.kiss" = "Send a kiss";
+"interaction.goodMorning" = "Good morning";
+"interaction.goodNight" = "Good night";
+"interaction.short.loveYou" = "Heart";
+"interaction.short.hug" = "Hug";
+"interaction.short.missYou" = "Miss";
+"interaction.short.kiss" = "Kiss";
+"interaction.short.goodMorning" = "Morning";
+"interaction.short.goodNight" = "Night";
+"interaction.state.sending" = "Sending";
+"interaction.state.sent" = "Sent";
+"interaction.state.failed" = "Failed, tap to retry";
+"interaction.toast.sent" = "Love sent ♡";
+"inbox.title" = "Love inbox";
+"inbox.empty" = "No love notes yet";
+
+/* Goals */
+"goal.title" = "Couple goals";
+"goal.progress %lld %lld" = "%1$lld/%2$lld done";
+"goal.filter.label" = "Filter goals";
+"goal.filter.all" = "All";
+"goal.filter.open" = "Open";
+"goal.filter.done" = "Done";
+"goal.empty.title" = "No goals yet";
+"goal.empty.message" = "Write down the first thing you want to do together.";
+"goal.state.done" = "Done";
+"goal.state.open" = "Not done";
+"goal.category.travel" = "Travel";
+"goal.category.food" = "Food";
+"goal.category.experience" = "Experiences";
+"goal.category.entertainment" = "Entertainment";
+"goal.category.future" = "Future";
+
+/* Moods */
+"mood.love" = "Loving";
+"mood.happy" = "Happy";
+"mood.calm" = "Calm";
+"mood.excited" = "Excited";
+"mood.nostalgic" = "Nostalgic";
+
+/* Settings */
+"settings.section.account" = "Account";
+"settings.section.couple" = "Couple";
+"settings.section.more" = "More";
+"settings.section.app" = "App";
+"settings.account" = "Profile & account";
+"settings.couple" = "Pairing & start date";
+"settings.widget" = "Widgets";
+"settings.security" = "Security & Face ID";
+"settings.data" = "Data & storage";
+"settings.personalization" = "Personalization";
+"settings.notifications" = "Notifications";
+"settings.accessibility" = "Accessibility";
+"settings.accessibility.footer" = "Light haptic feedback when tapping the counter or completing a goal.";
+"settings.haptics" = "Haptics";
+"settings.theme" = "Theme";
+"settings.appearance" = "Appearance";
+"settings.appearance.system" = "System";
+"settings.appearance.light" = "Light";
+"settings.appearance.dark" = "Dark";
+"settings.appearance.lockedByTheme" = "This theme has a fixed palette, so it always uses one appearance.";
+"settings.version" = "Version";
+"settings.privacyPromise" = "Our Days never tracks phone activity, online status or which apps you use. Only what you choose to share is sent to your partner.";
+
+/* Themes */
+"theme.ourDays" = "Our Days";
+"theme.sweetLove" = "Sweet Love";
+"theme.lavenderDream" = "Lavender Dream";
+"theme.warmBeige" = "Warm Beige";
+"theme.midnightLove" = "Midnight Love";
+"theme.oceanTogether" = "Ocean Together";
+"theme.matchaCouple" = "Matcha Couple";
+"theme.cherryBlossom" = "Cherry Blossom";
+"theme.pureMinimal" = "Pure Minimal";
+
+/* Notifications */
+"notif.section.daily" = "Daily notifications";
+"notif.section.other" = "Other notifications";
+"notif.section.preview" = "Content preview";
+"notif.morning" = "Good morning";
+"notif.night" = "Good night";
+"notif.time" = "Time";
+"notif.content" = "Content";
+"notif.content.auto" = "Automatic";
+"notif.events" = "Anniversaries & birthdays";
+"notif.milestones" = "Milestones";
+"notif.interactions" = "From your partner";
+"notif.sound" = "Sound";
+"notif.footer.perDevice" = "These settings apply to this iPhone only and never change your partner's times.";
+"notif.footer.phase" = "Your choices are saved. Real notification scheduling is enabled in Phase 4.";
+"notif.preview.morning" = "Good morning, love! ☀️ Another wonderful day to love each other.";
+"notif.preview.night" = "Good night, love! 🌙 Another day together has come to a close.";
+
+/* Errors */
+"error.generic" = "Something went wrong. Please try again.";
+"error.notPaired" = "Pair with your partner to send love.";
+"error.offline" = "You're offline. Please try again when connected.";
+"error.rateLimited" = "That was quick! Wait a moment and try again.";
+"error.notFound" = "Content not found.";
+
+/* Accessibility */
+"a11y.counter %lld %@" = "%1$lld days in love, since %2$@. Tap for details.";
+"a11y.mediaCount %lld" = "%lld photos or videos";
+"a11y.goal.toggleHint" = "Tap to toggle completion";
