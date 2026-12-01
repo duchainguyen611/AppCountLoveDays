@@ -9,7 +9,11 @@ struct UsView: View {
 
     private let columns = [GridItem(.adaptive(minimum: 96), spacing: Spacing.sm)]
 
+    private let container: AppContainer
+    @State private var showsGoalEditor = false
+
     init(container: AppContainer) {
+        self.container = container
         _viewModel = State(initialValue: UsViewModel(container: container))
         _interactions = State(initialValue: InteractionSender(repository: container.interactionRepository))
     }
@@ -49,9 +53,15 @@ struct UsView: View {
             .odScreenBackground()
             .navigationTitle("tab.us")
             .task { await viewModel.load() }
+            .onReceive(NotificationCenter.default.publisher(for: .ourDaysContentChanged)) { _ in
+                Task { await viewModel.load() }
+            }
             .refreshable { await viewModel.load() }
             .toast($interactions.toast)
             .toast($viewModel.toast)
+            .sheet(isPresented: $showsGoalEditor) {
+                NavigationStack { GoalEditorView(container: container) }
+            }
         }
     }
 
@@ -113,6 +123,11 @@ struct UsView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(palette.textSecondary)
                 }
+                Button { showsGoalEditor = true } label: {
+                    Image(systemName: "plus.circle.fill").font(.title2).foregroundStyle(palette.action)
+                }
+                .frame(minWidth: Metrics.minTouch, minHeight: Metrics.minTouch)
+                .accessibilityLabel(Text("create.goal"))
             }
 
             if let fraction = progress.fraction {

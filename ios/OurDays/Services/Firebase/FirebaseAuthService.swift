@@ -10,10 +10,12 @@ final class FirebaseAuthService: AuthService, @unchecked Sendable {
     func signInWithApple(idToken: String, rawNonce: String, fullName: PersonNameComponents?) async throws -> AuthUser {
         let credential = OAuthProvider.appleCredential(withIDToken: idToken, rawNonce: rawNonce, fullName: fullName)
         let result = try await Auth.auth().signIn(with: credential)
+        await PushRegistrar.refresh()
         return AuthUser(uid: result.user.uid, displayName: result.user.displayName)
     }
 
     func signOut() async throws {
+        await PushRegistrar.unregister()
         try Auth.auth().signOut()
     }
 }

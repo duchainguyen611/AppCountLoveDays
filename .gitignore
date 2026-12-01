@@ -34,3 +34,5 @@ ios/OurDays/OurDays.entitlements
 # Owner-provided Firebase config (never commit)
 **/GoogleService-Info.plist
 firebase/functions/.secret.local
+ios/OurDaysWidgets/Info.plist
+ios/OurDaysWidgets/OurDaysWidgets.entitlements

@@ -1,0 +1,8 @@
+"widget.name" = "Ngày yêu";
+"widget.description" = "Số ngày bên nhau và cột mốc sắp tới.";
+"widget.empty" = "Mở Our Days để thiết lập ngày yêu";
+"widget.inline %lld" = "%lld ngày yêu nhau";
+"home.counter.unit" = "ngày yêu nhau";
+"milestone.days %lld" = "Cột mốc %lld ngày";
+"countdown.today" = "Hôm nay!";
+"countdown.daysLeft %lld" = "còn %lld ngày";

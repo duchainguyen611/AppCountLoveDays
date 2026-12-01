@@ -30,6 +30,7 @@ struct MainTabView: View {
     @Environment(\.palette) private var palette
     @State private var selection: AppTab = .home
     @State private var isCreateSheetPresented = false
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView(selection: $selection) {
@@ -49,8 +50,14 @@ struct MainTabView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             OurDaysTabBar(selection: $selection) { isCreateSheetPresented = true }
         }
+        // iOS has no guaranteed daily background run: re-plan local notifications whenever we are active.
+        .task { await NotificationCoordinator(container: container).refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: .ourDaysOpenInbox)) { _ in selection = .us }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await NotificationCoordinator(container: container).refresh() } }
+        }
         .sheet(isPresented: $isCreateSheetPresented) {
-            CreateSheet()
+            CreateSheet(container: container)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }

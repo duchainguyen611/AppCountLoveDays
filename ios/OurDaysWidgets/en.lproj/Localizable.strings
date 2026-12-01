@@ -1,0 +1,8 @@
+"widget.name" = "Days together";
+"widget.description" = "Your day count and the next milestone.";
+"widget.empty" = "Open Our Days to set your start date";
+"widget.inline %lld" = "%lld days in love";
+"home.counter.unit" = "days in love";
+"milestone.days %lld" = "%lld-day milestone";
+"countdown.today" = "Today!";
+"countdown.daysLeft %lld" = "%lld days left";

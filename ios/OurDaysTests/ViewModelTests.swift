@@ -112,6 +112,8 @@ private actor FailingGoalRepository: GoalRepository {
     init(items: [Goal]) { self.items = items }
     func goals() async throws -> [Goal] { items }
     func setDone(goalID: String, isDone: Bool) async throws -> Goal { throw DomainError.offline }
+    func createGoal(_ draft: GoalDraft) async throws -> Goal { throw DomainError.offline }
+    func deleteGoal(id: String) async throws { throw DomainError.offline }
 }
 
 @MainActor

@@ -3,6 +3,7 @@ import SwiftUI
 /// Create bottom sheet (spec §5.5). Love letter is V2 and hidden; unfinished V1 editors
 /// are hidden in Release and shown as "coming soon" in Debug.
 struct CreateSheet: View {
+    let container: AppContainer
     @Environment(\.palette) private var palette
     @Environment(\.dismiss) private var dismiss
 
@@ -34,7 +35,7 @@ struct CreateSheet: View {
                     LazyVGrid(columns: columns, spacing: Spacing.sm) {
                         ForEach(visible) { option in
                             NavigationLink {
-                                ComingSoonView(title: option.titleKey, phase: option.feature.phase)
+                                destination(for: option)
                             } label: {
                                 tile(option)
                             }
@@ -53,6 +54,21 @@ struct CreateSheet: View {
                         .accessibilityIdentifier("create.close")
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func destination(for option: Option) -> some View {
+        if FeatureFlags.isEnabled(option.feature) {
+            switch option.feature {
+            case .memoryEditor: MemoryEditorView(container: container)
+            case .journal: MemoryEditorView(container: container, type: .journal)
+            case .eventEditor: EventEditorView(container: container)
+            case .goalEditor: GoalEditorView(container: container)
+            default: ComingSoonView(title: option.titleKey, phase: option.feature.phase)
+            }
+        } else {
+            ComingSoonView(title: option.titleKey, phase: option.feature.phase)
         }
     }
 
@@ -76,6 +92,8 @@ struct CreateSheet: View {
     }
 }
 
+#if DEBUG
 #Preview {
-    Color.clear.sheet(isPresented: .constant(true)) { CreateSheet() }
+    Color.clear.sheet(isPresented: .constant(true)) { CreateSheet(container: .preview) }
 }
+#endif

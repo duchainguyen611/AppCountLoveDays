@@ -11,18 +11,31 @@ protocol CoupleRepository: Sendable {
 }
 
 protocol MemoryRepository: Sendable {
-    /// Newest first. Pagination / realtime listeners are added in Phase 3.
+    /// Newest first.
     func memories() async throws -> [Memory]
+    func createMemory(_ draft: MemoryDraft) async throws -> Memory
+    /// Author only; fails with `.conflict` if someone saved a newer version meanwhile.
+    func updateMemory(_ memory: Memory, with draft: MemoryDraft) async throws -> Memory
+    func deleteMemory(id: String) async throws
 }
 
 protocol EventRepository: Sendable {
     func events() async throws -> [CoupleEvent]
+    func createEvent(_ draft: EventDraft) async throws -> CoupleEvent
+    func deleteEvent(id: String) async throws
 }
 
 protocol GoalRepository: Sendable {
     func goals() async throws -> [Goal]
     @discardableResult
     func setDone(goalID: String, isDone: Bool) async throws -> Goal
+    func createGoal(_ draft: GoalDraft) async throws -> Goal
+    func deleteGoal(id: String) async throws
+}
+
+extension Notification.Name {
+    /// Posted after shared content changes so open screens reload.
+    static let ourDaysContentChanged = Notification.Name("ourDays.contentChanged")
 }
 
 protocol InteractionRepository: Sendable {
@@ -36,6 +49,9 @@ enum DomainError: Error, Equatable, Sendable {
     case notFound
     case offline
     case rateLimited
+    /// The item was changed by the partner since it was loaded.
+    case conflict
+    case permissionDenied
 }
 
 protocol AppClock: Sendable {

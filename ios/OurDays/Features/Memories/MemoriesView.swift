@@ -19,8 +19,10 @@ struct MemoriesView: View {
     @State private var viewModel: MemoriesViewModel
     @State private var segment: Segment = .timeline
     private let today: LocalDate
+    private let container: AppContainer
 
     init(container: AppContainer) {
+        self.container = container
         _viewModel = State(initialValue: MemoriesViewModel(container: container))
         today = LocalDate(container.clock.now, in: .current)
     }
@@ -43,7 +45,7 @@ struct MemoriesView: View {
                         ErrorStateView(message: message) { Task { await viewModel.load() } }
                     case .content(let content):
                         switch segment {
-                        case .timeline: TimelineSection(groups: content.groups)
+                        case .timeline: TimelineSection(groups: content.groups, container: container)
                         case .album: AlbumSection(memories: content.memories)
                         case .calendar: CalendarSection(viewModel: viewModel, today: today)
                         }
@@ -55,14 +57,18 @@ struct MemoriesView: View {
             .odScreenBackground()
             .navigationTitle("tab.memories")
             .task { await viewModel.load() }
+            .onReceive(NotificationCenter.default.publisher(for: .ourDaysContentChanged)) { _ in
+                Task { await viewModel.load() }
+            }
             .refreshable { await viewModel.load() }
         }
     }
 }
 
 private struct TimelineSection: View {
-    @Environment(\.palette) private var palette
+    @Environment(.palette) private var palette
     let groups: [MemoriesViewModel.MonthGroup]
+    let container: AppContainer
 
     var body: some View {
         if groups.isEmpty {
@@ -76,7 +82,7 @@ private struct TimelineSection: View {
                         .accessibilityAddTraits(.isHeader)
                     ForEach(group.memories) { memory in
                         NavigationLink {
-                            MemoryDetailView(memory: memory)
+                            MemoryDetailView(memory: memory, container: container)
                         } label: {
                             MemoryCard(memory: memory)
                         }
@@ -234,9 +240,52 @@ private struct CalendarSection: View {
 
 struct MemoryDetailView: View {
     @Environment(\.palette) private var palette
+    @Environment(\.dismiss) private var dismiss
     let memory: Memory
+    let container: AppContainer
+    @State private var currentUserID: String?
+    @State private var isEditing = false
+    @State private var confirmsDelete = false
+    @State private var errorKey: LocalizedStringKey?
+
+    /// V1: only the author edits or deletes (spec §5.4; enforced by Rules too).
+    private var isAuthor: Bool { currentUserID == memory.authorID }
 
     var body: some View {
+        content
+            .task { currentUserID = try? await container.coupleRepository.currentUser().id }
+            .toolbar {
+                if isAuthor {
+                    ToolbarItem(placement: .primaryAction) {
+                        Menu {
+                            Button("editor.edit", systemImage: "pencil") { isEditing = true }
+                            Button("editor.delete", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+                        } label: {
+                            Image(systemName: "ellipsis.circle").accessibilityLabel(Text("editor.more"))
+                        }
+                    }
+                }
+            }
+            .sheet(isPresented: $isEditing) {
+                NavigationStack { MemoryEditorView(container: container, editing: memory) }
+            }
+            .confirmationDialog("editor.delete.confirm", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                Button("editor.delete", role: .destructive) {
+                    Task {
+                        do {
+                            try await container.memoryRepository.deleteMemory(id: memory.id)
+                            NotificationCenter.default.post(name: .ourDaysContentChanged, object: nil)
+                            dismiss()
+                        } catch {
+                            errorKey = error.userMessageKey
+                        }
+                    }
+                }
+                Button("common.cancel", role: .cancel) {}
+            }
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
@@ -263,6 +312,9 @@ struct MemoryDetailView: View {
                 Text(verbatim: memory.body)
                     .font(.odBody)
                     .foregroundStyle(palette.textPrimary)
+                if let errorKey {
+                    Text(errorKey).font(.odCaption).foregroundStyle(palette.action)
+                }
             }
             .padding(Spacing.screen)
         }

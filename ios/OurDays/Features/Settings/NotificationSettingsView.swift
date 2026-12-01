@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 /// Per-device notification preferences (spec §6). Stored in this iPhone's UserDefaults only —
 /// never synced, so each partner keeps their own morning/night times.
@@ -30,8 +31,18 @@ struct NotificationSettingsView: View {
     @AppStorage(NotificationPreferenceKeys.interactions) private var interactionsEnabled = true
     @AppStorage(NotificationPreferenceKeys.sound) private var soundEnabled = true
 
+    let container: AppContainer
+    @State private var status: UNAuthorizationStatus = .notDetermined
+    @State private var scheduler = LocalNotificationScheduler()
+
+    /// Any change re-plans the schedule on this device only.
+    private var signature: String {
+        "\(morningEnabled)\(morningMinutes)\(nightEnabled)\(nightMinutes)\(eventsEnabled)\(milestonesEnabled)\(soundEnabled)\(status.rawValue)"
+    }
+
     var body: some View {
         Form {
+            permissionSection
             Section {
                 Toggle(isOn: $morningEnabled) {
                     Label("notif.morning", systemImage: "sun.max.fill")
@@ -73,6 +84,38 @@ struct NotificationSettingsView: View {
         .odScreenBackground()
         .navigationTitle("settings.notifications")
         .navigationBarTitleDisplayMode(.inline)
+        .task { status = await scheduler.authorizationStatus() }
+        .task(id: signature) {
+            await NotificationCoordinator(container: container, scheduler: scheduler).refresh()
+            if container.isLive { await PushRegistrar.refresh() }
+        }
+    }
+
+    @ViewBuilder
+    private var permissionSection: some View {
+        switch status {
+        case .notDetermined:
+            Section {
+                Button("notif.permission.enable") {
+                    Task {
+                        _ = await scheduler.requestAuthorization()
+                        status = await scheduler.authorizationStatus()
+                    }
+                }
+            } footer: {
+                Text("notif.permission.why")
+            }
+        case .denied:
+            Section {
+                Button("notif.permission.openSettings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }
+            } footer: {
+                Text("notif.permission.denied")
+            }
+        default:
+            EmptyView()
+        }
     }
 
     /// Bridges "minutes since midnight" storage to a DatePicker `Date` in the device timezone.
@@ -90,5 +133,5 @@ struct NotificationSettingsView: View {
 }
 
 #Preview {
-    NavigationStack { NotificationSettingsView() }
+    NavigationStack { NotificationSettingsView(container: .preview) }
 }

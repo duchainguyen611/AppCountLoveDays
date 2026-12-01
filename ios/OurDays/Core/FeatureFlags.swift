@@ -21,10 +21,9 @@ enum Feature: CaseIterable {
 enum FeatureFlags {
     static func isEnabled(_ feature: Feature) -> Bool {
         switch feature {
-        case .pairing:
+        case .pairing, .localNotifications, .memoryEditor, .eventEditor, .goalEditor, .journal, .interactionsBackend, .inbox:
             true
-        case .memoryEditor, .mediaUpload, .eventEditor, .goalEditor, .journal,
-             .interactionsBackend, .inbox, .localNotifications, .loveLetter:
+        case .mediaUpload, .loveLetter:
             false
         }
     }

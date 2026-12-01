@@ -55,7 +55,7 @@ struct ProfileView: View {
                     }
                     if FeatureFlags.isVisible(.localNotifications) {
                         NavigationLink {
-                            NotificationSettingsView()
+                            NotificationSettingsView(container: container)
                         } label: {
                             SettingsRow(systemImage: "bell.badge.fill", title: "settings.notifications")
                         }

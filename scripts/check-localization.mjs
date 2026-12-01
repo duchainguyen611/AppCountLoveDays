@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = join(root, "ios", "OurDays");
 const PREFIXES = ["app", "a11y", "album", "calendar", "common", "countdown", "counter", "create", "error", "event",
   "goal", "home", "inbox", "interaction", "memories", "milestone", "mood", "notif", "onboarding", "pairing", "settings",
-  "setup", "signIn", "space", "tab", "theme", "us"];
+  "push", "setup", "signIn", "space", "tab", "theme", "us"];
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
@@ -69,7 +69,8 @@ for (const lang of ["vi", "en"]) {
     if (!normalized.has(key)) { console.error(`[${lang}] MISSING "${key}"  (${where})`); failed = true; }
   }
   for (const [k, v] of strings) {
-    if (specifiers(k) !== specifiers(v)) { console.error(`[${lang}] FORMAT MISMATCH "${k}" -> "${v}"`); failed = true; }
+    // push.* keys are APNs loc-keys: arguments come from loc-args, not from the key.
+    if (!k.startsWith("push.") && specifiers(k) !== specifiers(v)) { console.error(`[${lang}] FORMAT MISMATCH "${k}" -> "${v}"`); failed = true; }
     if (!used.has(normKey(k))) console.warn(`[${lang}] unused "${k}"`);
   }
   console.log(`[${lang}] ${strings.size} strings, ${used.size} keys used in code`);

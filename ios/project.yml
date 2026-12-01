@@ -34,6 +34,7 @@ targets:
     sources:
       - path: OurDays
     dependencies:
+      - target: OurDaysWidgets
       - package: OurDaysCore
       - package: Firebase
         product: FirebaseCore
@@ -45,11 +46,17 @@ targets:
         product: FirebaseFunctions
       - package: Firebase
         product: FirebaseAppCheck
+      - package: Firebase
+        product: FirebaseMessaging
+      - package: Firebase
+        product: FirebaseStorage
     entitlements:
       path: OurDays/OurDays.entitlements
       properties:
         com.apple.developer.applesignin: [Default]
         com.apple.developer.devicecheck.appattest-environment: production
+        aps-environment: development   # Xcode switches to production when exporting for App Store
+        com.apple.security.application-groups: [group.com.example.ourdays]   # TODO(owner): real App Group id
     info:
       path: OurDays/Info.plist
       properties:
@@ -62,6 +69,7 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         ITSAppUsesNonExemptEncryption: false
+        NSFaceIDUsageDescription: "Our Days dùng Face ID để khóa nội dung riêng tư của hai bạn."
         NSCameraUsageDescription: "Our Days dùng camera chỉ để quét mã QR ghép đôi."
         CFBundleURLTypes:
           - CFBundleURLName: pairing
@@ -72,6 +80,30 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_PREVIEWS: YES
+
+  OurDaysWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [OurDaysWidgets]
+    dependencies:
+      - package: OurDaysCore
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    entitlements:
+      path: OurDaysWidgets/OurDaysWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.example.ourdays]
+    info:
+      path: OurDaysWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Our Days
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.ourdays.app.widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
 
   OurDaysTests:
     type: bundle.unit-test

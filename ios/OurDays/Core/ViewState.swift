@@ -28,6 +28,8 @@ extension Error {
         case .offline: "error.offline"
         case .rateLimited: "error.rateLimited"
         case .notFound: "error.notFound"
+        case .conflict: "error.conflict"
+        case .permissionDenied: "error.permissionDenied"
         case nil: "error.generic"
         }
     }

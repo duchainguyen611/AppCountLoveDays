@@ -30,6 +30,9 @@ struct HomeView: View {
             .odScreenBackground()
             .refreshable { await viewModel.load() }
             .task { await viewModel.load() }
+            .onReceive(NotificationCenter.default.publisher(for: .ourDaysContentChanged)) { _ in
+                Task { await viewModel.load() }
+            }
             .toast($interactions.toast)
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showsCounterDetail) {

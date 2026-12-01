@@ -186,7 +186,7 @@
 "notif.interactions" = "From your partner";
 "notif.sound" = "Sound";
 "notif.footer.perDevice" = "These settings apply to this iPhone only and never change your partner's times.";
-"notif.footer.phase" = "Your choices are saved. Real notification scheduling is enabled in Phase 4.";
+"notif.footer.phase" = "Notifications are scheduled on this iPhone and work offline. iOS decides the exact delivery moment.";
 "notif.preview.morning" = "Good morning, love! ☀️ Another wonderful day to love each other.";
 "notif.preview.night" = "Good night, love! 🌙 Another day together has come to a close.";
 
@@ -281,3 +281,28 @@
 "settings.couple.unlink.confirmTitle" = "Unpair?";
 "settings.couple.unlink.confirmMessage" = "Both of you lose access to shared data. Copies already downloaded or exported on your partner's device cannot be revoked.";
 "settings.signOut" = "Sign out";
+
+/* Local notifications (Phase 4) */
+"notif.permission.enable" = "Turn on notifications";
+"notif.permission.why" = "Get good-morning and good-night greetings and reminders for special days. You can turn them off anytime.";
+"notif.permission.openSettings" = "Open iOS Settings";
+"notif.permission.denied" = "Notifications are off in iOS Settings. Everything else keeps working.";
+"notif.morning.title" = "Good morning, love! ☀️";
+"notif.morning.body" = "Another wonderful day to love each other.";
+"notif.night.title" = "Good night, love! 🌙";
+"notif.night.body" = "Another day together has come to a close.";
+"notif.event.today" = "Today is your special day ♡";
+"notif.event.daysLeft %lld" = "%lld days to go";
+"notif.milestone.title %lld" = "%lld days together 💞";
+"notif.milestone.body %lld" = "Today you have been together for %lld days.";
+"notif.anniversary.title %lld" = "%lld-year anniversary ♡";
+"notif.anniversary.body" = "Happy another year together.";
+
+/* Push (APNs loc-key, Phase 4) */
+"push.interaction.title" = "Our Days";
+"push.interaction.loveYou" = "%@ sent you a heart ♡";
+"push.interaction.hug" = "%@ sent you a hug";
+"push.interaction.missYou" = "%@ misses you";
+"push.interaction.kiss" = "%@ sent you a kiss";
+"push.interaction.goodMorning" = "%@ wishes you a good morning ☀️";
+"push.interaction.goodNight" = "%@ wishes you a good night 🌙";

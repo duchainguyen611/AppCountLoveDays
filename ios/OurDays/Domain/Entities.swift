@@ -55,6 +55,51 @@ struct Memory: Identifiable, Hashable, Sendable {
     var locationText: String?
     var mediaCount: Int
     var type: MemoryType
+    var mediaIDs: [String] = []
+    /// Optimistic concurrency: bumped by one on each update (enforced by Rules).
+    var version: Int = 1
+}
+
+/// Fields the user edits; ids, author and timestamps are set by the repository.
+struct MemoryDraft: Equatable, Sendable {
+    var title = ""
+    var body = ""
+    var occurredOn: LocalDate
+    var mood: Mood?
+    var locationText = ""
+    var type: MemoryType = .memory
+    var mediaIDs: [String] = []
+
+    var isValid: Bool {
+        let t = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !t.isEmpty && t.count <= 120 && body.count <= 10_000 && locationText.count <= 120
+    }
+}
+
+struct EventDraft: Equatable, Sendable {
+    var title = ""
+    var kind: EventKind = .date
+    var date: LocalDate
+    var recurrence: Recurrence = .none
+    var reminder: ReminderOffset? = .oneDayBefore
+    var notes = ""
+
+    var isValid: Bool {
+        let t = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !t.isEmpty && t.count <= 120 && notes.count <= 2000
+    }
+}
+
+struct GoalDraft: Equatable, Sendable {
+    var title = ""
+    var note = ""
+    var category: GoalCategory = .experience
+    var dueDate: LocalDate?
+
+    var isValid: Bool {
+        let t = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !t.isEmpty && t.count <= 120 && note.count <= 1000
+    }
 }
 
 enum EventKind: String, CaseIterable, Sendable {

@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct OurDaysApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var container = AppContainer.makeDefault()
     @State private var themeStore = ThemeStore()
 

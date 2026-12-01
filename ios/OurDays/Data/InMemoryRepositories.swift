@@ -23,18 +23,75 @@ actor InMemoryCoupleRepository: CoupleRepository {
 
 actor InMemoryMemoryRepository: MemoryRepository {
     private var items: [Memory]
-    init(items: [Memory] = []) { self.items = items }
+    private let authorID: String
+    init(items: [Memory] = [], authorID: String = "local") {
+        self.items = items
+        self.authorID = authorID
+    }
 
     func memories() async throws -> [Memory] {
         items.sorted { $0.occurredOn > $1.occurredOn }
+    }
+
+    func createMemory(_ draft: MemoryDraft) async throws -> Memory {
+        let memory = Memory(
+            id: UUID().uuidString, authorID: authorID, title: draft.title.trimmingCharacters(in: .whitespacesAndNewlines),
+            body: draft.body, occurredOn: draft.occurredOn, mood: draft.mood,
+            locationText: draft.locationText.isEmpty ? nil : draft.locationText,
+            mediaCount: draft.mediaIDs.count, type: draft.type, mediaIDs: draft.mediaIDs, version: 1
+        )
+        items.append(memory)
+        return memory
+    }
+
+    func updateMemory(_ memory: Memory, with draft: MemoryDraft) async throws -> Memory {
+        guard let index = items.firstIndex(where: { $0.id == memory.id }) else { throw DomainError.notFound }
+        guard items[index].authorID == authorID else { throw DomainError.permissionDenied }
+        guard items[index].version == memory.version else { throw DomainError.conflict }
+        var updated = items[index]
+        updated.title = draft.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        updated.body = draft.body
+        updated.occurredOn = draft.occurredOn
+        updated.mood = draft.mood
+        updated.locationText = draft.locationText.isEmpty ? nil : draft.locationText
+        updated.mediaIDs = draft.mediaIDs
+        updated.mediaCount = draft.mediaIDs.count
+        updated.version += 1
+        items[index] = updated
+        return updated
+    }
+
+    func deleteMemory(id: String) async throws {
+        guard let index = items.firstIndex(where: { $0.id == id }) else { throw DomainError.notFound }
+        guard items[index].authorID == authorID else { throw DomainError.permissionDenied }
+        items.remove(at: index)
     }
 }
 
 actor InMemoryEventRepository: EventRepository {
     private var items: [CoupleEvent]
-    init(items: [CoupleEvent] = []) { self.items = items }
+    private let authorID: String
+    init(items: [CoupleEvent] = [], authorID: String = "local") {
+        self.items = items
+        self.authorID = authorID
+    }
 
     func events() async throws -> [CoupleEvent] { items }
+
+    func createEvent(_ draft: EventDraft) async throws -> CoupleEvent {
+        let event = CoupleEvent(
+            id: UUID().uuidString, authorID: authorID, title: draft.title.trimmingCharacters(in: .whitespacesAndNewlines),
+            kind: draft.kind, date: draft.date, recurrence: draft.recurrence, reminder: draft.reminder, notes: draft.notes
+        )
+        items.append(event)
+        return event
+    }
+
+    func deleteEvent(id: String) async throws {
+        guard let index = items.firstIndex(where: { $0.id == id }) else { throw DomainError.notFound }
+        guard items[index].authorID == authorID else { throw DomainError.permissionDenied }
+        items.remove(at: index)
+    }
 }
 
 actor InMemoryGoalRepository: GoalRepository {
@@ -54,6 +111,19 @@ actor InMemoryGoalRepository: GoalRepository {
         items[index].isDone = isDone
         items[index].completedAt = isDone ? clock.now : nil
         return items[index]
+    }
+
+    func createGoal(_ draft: GoalDraft) async throws -> Goal {
+        let goal = Goal(
+            id: UUID().uuidString, authorID: "local", title: draft.title.trimmingCharacters(in: .whitespacesAndNewlines),
+            note: draft.note, category: draft.category, dueDate: draft.dueDate, isDone: false, completedAt: nil
+        )
+        items.append(goal)
+        return goal
+    }
+
+    func deleteGoal(id: String) async throws {
+        items.removeAll { $0.id == id }
     }
 }
 

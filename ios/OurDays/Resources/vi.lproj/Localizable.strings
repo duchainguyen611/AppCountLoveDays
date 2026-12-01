@@ -185,7 +185,7 @@
 "notif.interactions" = "Tương tác từ người yêu";
 "notif.sound" = "Âm thanh";
 "notif.footer.perDevice" = "Cài đặt này chỉ áp dụng trên iPhone này và không thay đổi giờ của người ấy.";
-"notif.footer.phase" = "Lựa chọn đã được lưu. Việc lên lịch thông báo thật sẽ được bật ở Phase 4.";
+"notif.footer.phase" = "Thông báo được lên lịch ngay trên máy nên vẫn hoạt động khi không có mạng. iOS quyết định thời điểm hiển thị chính xác.";
 "notif.preview.morning" = "Chào buổi sáng, tình yêu! ☀️ Hôm nay lại là một ngày tuyệt vời để yêu thương nhau.";
 "notif.preview.night" = "Chúc ngủ ngon, tình yêu! 🌙 Thêm một ngày bên nhau đã khép lại.";
 
@@ -280,3 +280,28 @@
 "settings.couple.unlink.confirmTitle" = "Hủy ghép đôi?";
 "settings.couple.unlink.confirmMessage" = "Cả hai sẽ mất quyền truy cập dữ liệu chung. Bản sao đã tải hoặc xuất trên máy người ấy không thể thu hồi.";
 "settings.signOut" = "Đăng xuất";
+
+/* Local notifications (Phase 4) */
+"notif.permission.enable" = "Bật thông báo";
+"notif.permission.why" = "Để nhận lời chào buổi sáng, chúc ngủ ngon và nhắc các dịp quan trọng. Bạn có thể tắt bất cứ lúc nào.";
+"notif.permission.openSettings" = "Mở Cài đặt iOS";
+"notif.permission.denied" = "Thông báo đang bị tắt trong Cài đặt iOS. Các chức năng khác vẫn dùng bình thường.";
+"notif.morning.title" = "Chào buổi sáng, tình yêu! ☀️";
+"notif.morning.body" = "Hôm nay lại là một ngày tuyệt vời để yêu thương nhau.";
+"notif.night.title" = "Chúc ngủ ngon, tình yêu! 🌙";
+"notif.night.body" = "Thêm một ngày bên nhau đã khép lại.";
+"notif.event.today" = "Hôm nay là ngày đặc biệt của hai bạn ♡";
+"notif.event.daysLeft %lld" = "Còn %lld ngày nữa";
+"notif.milestone.title %lld" = "Cột mốc %lld ngày 💞";
+"notif.milestone.body %lld" = "Hôm nay hai bạn đã bên nhau %lld ngày.";
+"notif.anniversary.title %lld" = "Kỷ niệm %lld năm ♡";
+"notif.anniversary.body" = "Chúc mừng thêm một năm bên nhau.";
+
+/* Push (APNs loc-key, Phase 4) */
+"push.interaction.title" = "Our Days";
+"push.interaction.loveYou" = "%@ gửi bạn một trái tim ♡";
+"push.interaction.hug" = "%@ gửi bạn một cái ôm";
+"push.interaction.missYou" = "%@ đang nhớ bạn";
+"push.interaction.kiss" = "%@ gửi bạn một nụ hôn";
+"push.interaction.goodMorning" = "%@ chúc bạn buổi sáng tốt lành ☀️";
+"push.interaction.goodNight" = "%@ chúc bạn ngủ ngon 🌙";

@@ -63,14 +63,15 @@ final class AppContainer {
     /// Phase 2: auth, pairing and couple come from Firebase. Memories, events, goals and
     /// interactions stay in-memory (empty) until Phase 3–4.
     private static func live() -> AppContainer {
-        AppContainer(
+        let content = FirestoreContentRepository()
+        return AppContainer(
             authService: FirebaseAuthService(),
             pairingRepository: FirebasePairingRepository(),
             coupleRepository: FirestoreCoupleRepository(),
-            memoryRepository: InMemoryMemoryRepository(),
-            eventRepository: InMemoryEventRepository(),
-            goalRepository: InMemoryGoalRepository(),
-            interactionRepository: InMemoryInteractionRepository(isPaired: false),
+            memoryRepository: content,
+            eventRepository: content,
+            goalRepository: content,
+            interactionRepository: FirebaseInteractionRepository(),
             isLive: true
         )
     }
@@ -81,8 +82,8 @@ final class AppContainer {
             authService: InMemoryAuthService(user: AuthUser(uid: SampleData.me.id, displayName: SampleData.me.displayName)),
             pairingRepository: InMemoryPairingRepository(clock: clock),
             coupleRepository: InMemoryCoupleRepository(user: SampleData.me, couple: couple, profiles: [SampleData.me, SampleData.partner]),
-            memoryRepository: InMemoryMemoryRepository(items: SampleData.memories),
-            eventRepository: InMemoryEventRepository(items: SampleData.events),
+            memoryRepository: InMemoryMemoryRepository(items: SampleData.memories, authorID: SampleData.me.id),
+            eventRepository: InMemoryEventRepository(items: SampleData.events, authorID: SampleData.me.id),
             goalRepository: InMemoryGoalRepository(items: SampleData.goals, clock: clock),
             interactionRepository: InMemoryInteractionRepository(received: SampleData.inbox, isPaired: couple?.isPaired ?? false),
             clock: clock
