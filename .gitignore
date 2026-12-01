@@ -36,3 +36,4 @@ ios/OurDays/OurDays.entitlements
 firebase/functions/.secret.local
 ios/OurDaysWidgets/Info.plist
 ios/OurDaysWidgets/OurDaysWidgets.entitlements
+ios/OurDaysWatch/Info.plist

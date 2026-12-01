@@ -32,12 +32,14 @@ enum WidgetSync {
         )
         guard snapshot != WidgetSnapshotStore.load() else { return }
         WidgetSnapshotStore.save(snapshot)
+        WatchSync.shared.push(snapshot)
         WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// On sign-out / unlink: widgets must stop showing the couple's data (spec §8).
     static func clear() {
         WidgetSnapshotStore.clear()
+        WatchSync.shared.push(nil)
         WidgetCenter.shared.reloadAllTimelines()
     }
 }

@@ -428,3 +428,8 @@
 "special.birthday %@" = "Hôm nay là sinh nhật của %@ 🎂";
 "special.valentine" = "Valentine vui vẻ ♡";
 "special.christmas" = "Giáng sinh an lành 🎄";
+
+/* Live Activity, received interaction */
+"home.liveActivity" = "Đếm ngược trên Dynamic Island";
+"interaction.received.fromPartner" = "Người ấy vừa gửi cho bạn";
+"interaction.received.sendBack" = "Gửi lại yêu thương";

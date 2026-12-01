@@ -38,6 +38,9 @@ struct SpaceChoiceView: View {
                 .padding(Spacing.screen)
             }
             .odScreenBackground()
+            .navigationDestination(isPresented: Binding(get: { session.pendingInvitePayload != nil }, set: { if !$0 { session.pendingInvitePayload = nil } })) {
+                JoinInviteView(container: container, initialPayload: session.pendingInvitePayload, onPaired: onDone)
+            }
         }
     }
 
@@ -230,9 +233,12 @@ struct JoinInviteView: View {
     @Environment(\.palette) private var palette
     @State private var viewModel: JoinInviteViewModel
     @State private var showsScanner = false
+    /// QR payload received via deep link (Camera app → ourdays://pair?t=…).
+    private let initialPayload: String?
 
-    init(container: AppContainer, onPaired: @escaping () async -> Void) {
+    init(container: AppContainer, initialPayload: String? = nil, onPaired: @escaping () async -> Void) {
         self.onPaired = onPaired
+        self.initialPayload = initialPayload
         _viewModel = State(initialValue: JoinInviteViewModel(repository: container.pairingRepository))
     }
 
@@ -254,6 +260,9 @@ struct JoinInviteView: View {
         }
         .odScreenBackground()
         .navigationTitle("pairing.join.title")
+        .task {
+            if let initialPayload, viewModel.step == .enterCode { await viewModel.handleScanned(initialPayload) }
+        }
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showsScanner) {
             QRScannerView { payload in
@@ -385,7 +394,10 @@ struct PairedCelebration: View {
 }
 
 #if DEBUG
-#Preview("Choice") { SpaceChoiceView(container: .preview) {} }
+#Preview("Choice") {
+    SpaceChoiceView(container: .preview) {}
+        .environment(SessionStore(auth: InMemoryAuthService(), coupleRepository: AppContainer.preview.coupleRepository))
+}
 #Preview("Invite") { NavigationStack { CreateInviteView(container: .preview) {} } }
 #Preview("Join") { NavigationStack { JoinInviteView(container: .preview) {} } }
 #endif

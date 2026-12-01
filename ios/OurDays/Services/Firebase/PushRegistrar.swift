@@ -37,7 +37,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         let info = response.notification.request.content.userInfo
         if (info["kind"] as? String) == "interaction" {
             await MainActor.run {
-                NotificationCenter.default.post(name: .ourDaysOpenInbox, object: nil)
+                NotificationCenter.default.post(name: .ourDaysOpenInbox, object: nil, userInfo: ["type": info["type"] as? String ?? ""])
             }
         }
     }

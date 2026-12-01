@@ -429,3 +429,8 @@
 "special.birthday %@" = "Today is %@'s birthday 🎂";
 "special.valentine" = "Happy Valentine's Day ♡";
 "special.christmas" = "Merry Christmas 🎄";
+
+/* Live Activity, received interaction */
+"home.liveActivity" = "Count down on the Dynamic Island";
+"interaction.received.fromPartner" = "Your partner just sent you";
+"interaction.received.sendBack" = "Send love back";

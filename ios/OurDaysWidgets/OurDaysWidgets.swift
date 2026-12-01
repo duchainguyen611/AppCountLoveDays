@@ -166,5 +166,6 @@ struct CounterWidget: Widget {
 struct OurDaysWidgetBundle: WidgetBundle {
     var body: some Widget {
         CounterWidget()
+        CountdownLiveActivity()
     }
 }

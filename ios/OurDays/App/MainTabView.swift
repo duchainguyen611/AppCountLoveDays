@@ -30,6 +30,7 @@ struct MainTabView: View {
     @Environment(\.palette) private var palette
     @State private var selection: AppTab = .home
     @State private var isCreateSheetPresented = false
+    @State private var received: ReceivedInteraction?
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -52,7 +53,15 @@ struct MainTabView: View {
         }
         // iOS has no guaranteed daily background run: re-plan local notifications whenever we are active.
         .task { await NotificationCoordinator(container: container).refresh() }
-        .onReceive(NotificationCenter.default.publisher(for: .ourDaysOpenInbox)) { _ in selection = .us }
+        .onReceive(NotificationCenter.default.publisher(for: .ourDaysOpenInbox)) { note in
+            selection = .us
+            if let raw = note.userInfo?["type"] as? String, let type = InteractionType(rawValue: raw) {
+                received = ReceivedInteraction(type: type)
+            }
+        }
+        .fullScreenCover(item: $received) { item in
+            InteractionReceivedView(type: item.type, container: container)
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await NotificationCoordinator(container: container).refresh() } }
         }

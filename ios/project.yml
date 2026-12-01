@@ -33,6 +33,7 @@ targets:
     platform: iOS
     sources:
       - path: OurDays
+      - path: Shared
     dependencies:
       - target: OurDaysWidgets
       - package: OurDaysCore
@@ -70,6 +71,7 @@ targets:
           UIApplicationSupportsMultipleScenes: false
         ITSAppUsesNonExemptEncryption: false
         NSPhotoLibraryAddUsageDescription: "Our Days lưu ảnh kỷ niệm vào thư viện khi bạn chọn tải xuống."
+        NSSupportsLiveActivities: true
         NSFaceIDUsageDescription: "Our Days dùng Face ID để khóa nội dung riêng tư của hai bạn."
         NSCameraUsageDescription: "Our Days dùng camera chỉ để quét mã QR ghép đôi."
         CFBundleURLTypes:
@@ -85,7 +87,7 @@ targets:
   OurDaysWidgets:
     type: app-extension
     platform: iOS
-    sources: [OurDaysWidgets]
+    sources: [OurDaysWidgets, Shared]
     dependencies:
       - package: OurDaysCore
       - sdk: WidgetKit.framework
@@ -104,6 +106,26 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.ourdays.app.widgets
         TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+
+  # Apple Watch companion (spec F23). Built separately for now; embed into the iOS app once
+  # signing / bundle ids are configured (docs/DECISIONS.md D-29).
+  OurDaysWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources: [OurDaysWatch]
+    dependencies:
+      - package: OurDaysCore
+    info:
+      path: OurDaysWatch/Info.plist
+      properties:
+        CFBundleDisplayName: Our Days
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.example.ourdays.app
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.ourdays.app.watchkitapp
         SKIP_INSTALL: YES
 
   OurDaysTests:
@@ -128,6 +150,10 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:
+  OurDaysWatch:
+    build:
+      targets:
+        OurDaysWatch: all
   OurDays:
     build:
       targets:

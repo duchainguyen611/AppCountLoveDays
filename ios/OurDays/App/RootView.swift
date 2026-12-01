@@ -29,7 +29,11 @@ struct RootView: View {
         .environment(session)
         .environment(appLock)
         .animation(.easeInOut(duration: 0.3), value: session.phase)
-        .task { await session.start() }
+        .task {
+            if container.isLive { WatchSync.shared.start(interactions: container.interactionRepository) }
+            await session.start()
+        }
+        .onOpenURL { session.handle(url: $0) }
         .onChange(of: scenePhase) { _, phase in appLock.scenePhaseChanged(phase) }
     }
 

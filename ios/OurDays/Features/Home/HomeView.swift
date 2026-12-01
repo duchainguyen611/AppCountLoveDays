@@ -119,6 +119,14 @@ struct HomeView: View {
                 date: next.date,
                 daysRemaining: next.daysRemaining
             )
+            if let target = Self.startOfDay(next.date), LiveActivityManager.canStart(target: target) {
+                Button {
+                    LiveActivityManager.start(title: next.event.title, target: target)
+                } label: {
+                    Label("home.liveActivity", systemImage: "timer")
+                }
+                .buttonStyle(.odSecondary)
+            }
         }
 
         if FeatureFlags.isVisible(.interactionsBackend) {
@@ -126,6 +134,15 @@ struct HomeView: View {
         }
 
         recentMemories(content.recentMemories)
+    }
+
+    /// Midnight of an event day in the device timezone (events are date-only).
+    private static func startOfDay(_ date: LocalDate) -> Date? {
+        var c = DateComponents()
+        c.year = date.year
+        c.month = date.month
+        c.day = date.day
+        return Calendar.current.date(from: c)
     }
 
     private var invitePrompt: some View {

@@ -18,6 +18,8 @@ final class SessionStore {
 
     private(set) var phase: Phase = .launching
     private(set) var user: AuthUser?
+    /// Pairing link opened from outside the app; consumed by the join screen.
+    var pendingInvitePayload: String?
 
     private let auth: AuthService
     private let coupleRepository: CoupleRepository
@@ -87,5 +89,11 @@ final class SessionStore {
         guard clearsDeviceData else { return }
         WidgetSync.clear()
         LocalNotificationScheduler().removeAll()
+    }
+
+    /// ourdays://pair?t=<token> from the Camera app or a shared link (spec §11.1).
+    func handle(url: URL) {
+        guard InviteSecret.fromQRPayload(url.absoluteString) != nil else { return }
+        pendingInvitePayload = url.absoluteString
     }
 }

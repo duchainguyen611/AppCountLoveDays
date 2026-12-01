@@ -84,6 +84,11 @@ jobs:
             -project OurDays.xcodeproj -scheme OurDays \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             CODE_SIGNING_ALLOWED=NO
+      - name: Build Apple Watch app (non-blocking)
+        continue-on-error: true
+        working-directory: ios
+        run: |
+          bash ../scripts/ci-xcodebuild.sh build             -project OurDays.xcodeproj -scheme OurDaysWatch             -destination 'generic/platform=watchOS Simulator'             CODE_SIGNING_ALLOWED=NO
       - name: Unit tests
         working-directory: ios
         run: |
