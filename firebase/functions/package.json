@@ -11,7 +11,7 @@
     "build": "tsc",
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "node --test \"test/**/*.test.ts\"",
-    "test:rules": "node --test \"test-rules/**/*.test.ts\""
+    "test:rules": "node --test --test-concurrency=1 \"test-rules/**/*.test.ts\""
   },
   "dependencies": {
     "firebase-admin": "^14.5.1",

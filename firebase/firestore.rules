@@ -83,7 +83,129 @@ service cloud.firestore {
 
       allow create, delete: if false;
 
-      // memories, albums, media, events, goals, interactions… — Phase 3/4.
+      // ---- Shared content (Phase 3). V1 policy (docs/DECISIONS.md D-25):
+      // both live members read everything; only the author edits or deletes their own items;
+      // goals can be completed / reopened by either member.
+
+      function member() {
+        return isLiveMember(get(/databases/$(database)/documents/couples/$(coupleId)).data);
+      }
+
+      function isDate(v) {
+        return v is string && v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+      }
+
+      function text(v, max) {
+        return v is string && v.size() <= max;
+      }
+
+      function title(v) {
+        return v is string && v.size() > 0 && v.size() <= 120;
+      }
+
+      function newByMe() {
+        return request.resource.data.authorId == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      function mine() {
+        return resource.data.authorId == request.auth.uid;
+      }
+
+      function touched() {
+        return request.resource.data.updatedAt == request.time
+          && request.resource.data.authorId == resource.data.authorId
+          && request.resource.data.createdAt == resource.data.createdAt;
+      }
+
+      match /memories/{memoryId} {
+        function valid(d) {
+          return d.keys().hasOnly(['authorId', 'title', 'body', 'occurredOn', 'mood', 'locationText', 'mediaIds', 'type', 'createdAt', 'updatedAt', 'version'])
+            && d.keys().hasAll(['authorId', 'title', 'body', 'occurredOn', 'type', 'mediaIds', 'version'])
+            && title(d.title) && text(d.body, 10000) && isDate(d.occurredOn)
+            && d.type in ['memory', 'journal']
+            && (!('mood' in d) || d.mood in ['love', 'happy', 'calm', 'excited', 'nostalgic'])
+            && (!('locationText' in d) || text(d.locationText, 120))
+            && d.mediaIds is list && d.mediaIds.size() <= 30
+            && d.version is int;
+        }
+        allow read: if member();
+        allow create: if member() && newByMe() && valid(request.resource.data) && request.resource.data.version == 1;
+        // Optimistic concurrency: each update bumps version by exactly one.
+        allow update: if member() && mine() && touched() && valid(request.resource.data)
+          && request.resource.data.version == resource.data.version + 1;
+        allow delete: if member() && mine();
+      }
+
+      match /goals/{goalId} {
+        function valid(d) {
+          return d.keys().hasOnly(['authorId', 'title', 'note', 'category', 'dueDate', 'isDone', 'completedAt', 'completedBy', 'createdAt', 'updatedAt'])
+            && title(d.title) && text(d.note, 1000)
+            && d.category in ['travel', 'food', 'experience', 'entertainment', 'future']
+            && (!('dueDate' in d) || d.dueDate == null || isDate(d.dueDate))
+            && d.isDone is bool;
+        }
+        allow read: if member();
+        allow create: if member() && newByMe() && valid(request.resource.data) && request.resource.data.isDone == false;
+        // Author edits everything.
+        allow update: if member() && mine() && touched() && valid(request.resource.data);
+        // Either member completes or reopens (spec §5.7), touching only completion fields.
+        allow update: if member() && touched() && valid(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDone', 'completedAt', 'completedBy', 'updatedAt'])
+          && (request.resource.data.isDone
+                ? request.resource.data.completedBy == request.auth.uid && request.resource.data.completedAt == request.time
+                : request.resource.data.completedBy == null && request.resource.data.completedAt == null);
+        allow delete: if member() && mine();
+      }
+
+      match /events/{eventId} {
+        function valid(d) {
+          return d.keys().hasOnly(['authorId', 'title', 'kind', 'date', 'time', 'recurrence', 'reminderDaysBefore', 'notes', 'createdAt', 'updatedAt'])
+            && title(d.title) && isDate(d.date) && text(d.notes, 2000)
+            && d.kind in ['birthday', 'anniversary', 'date', 'custom']
+            && d.recurrence in ['none', 'monthly', 'yearly']
+            && (!('time' in d) || d.time == null || (d.time is string && d.time.matches('^[0-2][0-9]:[0-5][0-9]$')))
+            && (!('reminderDaysBefore' in d) || d.reminderDaysBefore == null || d.reminderDaysBefore in [0, 1, 7]);
+        }
+        allow read: if member();
+        allow create: if member() && newByMe() && valid(request.resource.data);
+        allow update: if member() && mine() && touched() && valid(request.resource.data);
+        allow delete: if member() && mine();
+      }
+
+      match /albums/{albumId} {
+        function valid(d) {
+          return d.keys().hasOnly(['authorId', 'title', 'coverMediaId', 'createdAt', 'updatedAt'])
+            && title(d.title) && (!('coverMediaId' in d) || d.coverMediaId == null || d.coverMediaId is string);
+        }
+        allow read: if member();
+        allow create: if member() && newByMe() && valid(request.resource.data);
+        allow update: if member() && mine() && touched() && valid(request.resource.data);
+        allow delete: if member() && mine();
+      }
+
+      // Media metadata. The file lives in Storage at storagePath; metadata is written after upload
+      // (status 'ready') or before it (status 'pending', spec §5.5).
+      match /media/{mediaId} {
+        function valid(d) {
+          return d.keys().hasOnly(['uploaderId', 'albumId', 'storagePath', 'thumbnailPath', 'mimeType', 'sizeBytes', 'status', 'createdAt', 'width', 'height', 'durationSeconds'])
+            && d.storagePath == 'couples/' + coupleId + '/media/' + mediaId + '/original'
+            && (!('thumbnailPath' in d) || d.thumbnailPath == null || d.thumbnailPath == 'couples/' + coupleId + '/media/' + mediaId + '/thumbnail')
+            && d.mimeType in ['image/jpeg', 'image/heic', 'image/png', 'video/mp4', 'video/quicktime']
+            && d.sizeBytes is int && d.sizeBytes > 0 && d.sizeBytes <= 200 * 1024 * 1024
+            && d.status in ['pending', 'ready', 'failed'];
+        }
+        allow read: if member();
+        allow create: if member() && valid(request.resource.data)
+          && request.resource.data.uploaderId == request.auth.uid
+          && request.resource.data.createdAt == request.time;
+        allow update: if member() && resource.data.uploaderId == request.auth.uid && valid(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'thumbnailPath', 'albumId', 'width', 'height', 'durationSeconds']);
+        allow delete: if member() && resource.data.uploaderId == request.auth.uid;
+      }
+
+      // interactions (Phase 4: written only by sendInteraction), loveLetters / V2 … — closed.
       match /{rest=**} {
         allow read, write: if false;
       }

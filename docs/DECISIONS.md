@@ -28,6 +28,8 @@ Mục đánh dấu **[cần duyệt]** cần chủ dự án xác nhận trước
 | D-21 | App Check **bắt buộc** cho functions đã deploy (tắt trong emulator); iOS dùng App Attest (Release) / Debug provider (Debug) | §11.1 chống lạm dụng | `enforceAppCheck` trong `index.ts` |
 | D-22 | Backend dùng TypeScript 5.9 (không dùng TS 7), Node 22 runtime; test bằng `node --test` chạy thẳng file .ts (Node ≥ 22.18) | TS 7 (bản Go) còn mới; không cần thêm framework test | `package.json` |
 | D-23 | Deep link `ourdays://pair?t=…` mới được **tạo và quét trong app**; mở link từ Camera hệ thống chưa xử lý | Universal link cần domain (§11.1); nhập tay/quét trong app là fallback | Thêm `.onOpenURL` sau |
+| D-25 | Nội dung chung (V1): cả hai thành viên **đọc** mọi thứ; chỉ **tác giả** sửa/xóa kỷ niệm, sự kiện, album, media của mình; **ai cũng** đánh dấu hoàn thành / mở lại mục tiêu. Kỷ niệm có `version` tăng 1 mỗi lần sửa để chặn ghi đè | Đặc tả §5.4 đề xuất "chỉ tác giả sửa/xóa"; §5.7 "tick hoàn thành cập nhật hai máy" | `firestore.rules` **[cần duyệt]** |
+| D-26 | Media: ảnh JPEG/HEIC/PNG, video MP4/MOV, tối đa **200 MB** (thumbnail ≤ 2 MB), file bất biến, không có URL tải công khai | §12 yêu cầu giới hạn size/MIME; con số chưa chốt (§19) | `storage.rules` **[cần duyệt]** |
 | D-24 | Bản live (có `GoogleService-Info.plist`): Auth + ghép đôi + couple dùng Firebase; kỷ niệm/sự kiện/mục tiêu/tương tác vẫn rỗng (in-memory) tới Phase 3–4 | Làm từng phase | `AppContainer.live()` |
 
 ## Chưa quyết (cần trước các phase sau)

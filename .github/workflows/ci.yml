@@ -40,7 +40,7 @@ jobs:
       - run: npm run build
       - name: Firestore rules tests (emulator)
         working-directory: firebase
-        run: npx --yes firebase-tools@15.37.0 emulators:exec --only firestore --project demo-ourdays "npm --prefix functions run test:rules"
+        run: npx --yes firebase-tools@15.37.0 emulators:exec --only firestore,storage --project demo-ourdays "npm --prefix functions run test:rules"
 
   ios:
     name: Build & test (iOS)
@@ -53,9 +53,9 @@ jobs:
           command -v xcbeautify || brew install xcbeautify
       - name: Environment
         run: |
-          xcodebuild -version
-          swift --version
-          xcrun simctl list devices available | grep -E "iPhone" | head -5
+          echo "::notice title=Xcode::$(xcodebuild -version | tr '\n' ' ')"
+          echo "::notice title=Swift::$(swift --version 2>&1 | head -1)"
+          echo "::notice title=Simulators::$(xcrun simctl list devices available | grep -E 'iPhone' | head -4 | tr '\n' ';')"
       - name: Core package tests
         run: swift test --package-path ios/Packages/OurDaysCore
       - name: Generate Xcode project
@@ -66,31 +66,31 @@ jobs:
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
-      # xcbeautify's github-actions renderer turns compiler errors and test failures into
-      # annotations, which are readable without repository admin rights.
+          echo "::notice title=Simulator::$UDID"
+      - name: Resolve packages
+        working-directory: ios
+        run: bash ../scripts/ci-xcodebuild.sh -resolvePackageDependencies -project OurDays.xcodeproj -scheme OurDays
+      # Errors become annotations (readable without repository admin rights).
       - name: Build for testing
         working-directory: ios
         run: |
-          set -o pipefail
-          xcodebuild build-for-testing \
+          bash ../scripts/ci-xcodebuild.sh build-for-testing \
             -project OurDays.xcodeproj -scheme OurDays \
             -destination "id=${{ steps.sim.outputs.udid }}" \
-            CODE_SIGNING_ALLOWED=NO | xcbeautify --renderer github-actions
+            CODE_SIGNING_ALLOWED=NO
       - name: Unit tests
         working-directory: ios
         run: |
-          set -o pipefail
-          xcodebuild test-without-building \
+          bash ../scripts/ci-xcodebuild.sh test-without-building \
             -project OurDays.xcodeproj -scheme OurDays \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -only-testing:OurDaysTests -only-testing:OurDaysCoreTests \
-            CODE_SIGNING_ALLOWED=NO | xcbeautify --renderer github-actions
+            CODE_SIGNING_ALLOWED=NO
       - name: UI tests
         working-directory: ios
         run: |
-          set -o pipefail
-          xcodebuild test-without-building \
+          bash ../scripts/ci-xcodebuild.sh test-without-building \
             -project OurDays.xcodeproj -scheme OurDays \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -only-testing:OurDaysUITests \
-            CODE_SIGNING_ALLOWED=NO | xcbeautify --renderer github-actions
+            CODE_SIGNING_ALLOWED=NO

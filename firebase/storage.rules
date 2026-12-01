@@ -1,9 +1,39 @@
 rules_version = '2';
 
-// Phase 0/1: DENY EVERYTHING. Phase 3 adds couples/{coupleId}/media/{mediaId}/{file}
-// with membership, uploader, size and MIME checks (spec §12, §13).
+// Private media (spec §12, §13). Files live at couples/{coupleId}/media/{mediaId}/{original|thumbnail}.
+// Access requires live membership of the couple (checked against Firestore), and uploads are
+// limited by size and content type. There are no public download URLs by design: the app reads
+// with authenticated SDK calls.
 service firebase.storage {
   match /b/{bucket}/o {
+
+    function couple(coupleId) {
+      return firestore.get(/databases/(default)/documents/couples/$(coupleId)).data;
+    }
+
+    function isLiveMember(coupleId) {
+      return request.auth != null
+        && request.auth.uid in couple(coupleId).memberIds
+        && couple(coupleId).status in ['solo', 'active'];
+    }
+
+    match /couples/{coupleId}/media/{mediaId}/{variant} {
+      allow read: if isLiveMember(coupleId) && variant in ['original', 'thumbnail'];
+
+      allow create: if isLiveMember(coupleId)
+        && variant in ['original', 'thumbnail']
+        && request.resource.size > 0
+        && (variant == 'thumbnail'
+              ? request.resource.size <= 2 * 1024 * 1024 && request.resource.contentType.matches('image/(jpeg|png|heic)')
+              : request.resource.size <= 200 * 1024 * 1024
+                && request.resource.contentType.matches('image/(jpeg|png|heic)|video/(mp4|quicktime)'))
+        && request.resource.metadata.uploaderId == request.auth.uid;
+
+      // Files are immutable; only the uploader may delete them.
+      allow update: if false;
+      allow delete: if isLiveMember(coupleId) && resource.metadata.uploaderId == request.auth.uid;
+    }
+
     match /{allPaths=**} {
       allow read, write: if false;
     }
