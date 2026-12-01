@@ -183,7 +183,7 @@ struct HomeView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: Spacing.sm) {
                     ForEach(memories) { memory in
-                        MemoryCard(memory: memory).frame(width: 260)
+                        MemoryCard(memory: memory, mediaRepository: container.mediaRepository).frame(width: 260)
                     }
                 }
                 .padding(.vertical, Spacing.xs)

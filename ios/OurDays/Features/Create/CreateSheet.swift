@@ -61,7 +61,7 @@ struct CreateSheet: View {
     private func destination(for option: Option) -> some View {
         if FeatureFlags.isEnabled(option.feature) {
             switch option.feature {
-            case .memoryEditor: MemoryEditorView(container: container)
+            case .memoryEditor, .mediaUpload: MemoryEditorView(container: container)
             case .journal: MemoryEditorView(container: container, type: .journal)
             case .eventEditor: EventEditorView(container: container)
             case .goalEditor: GoalEditorView(container: container)

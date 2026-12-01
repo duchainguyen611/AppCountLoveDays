@@ -61,7 +61,7 @@
 "memories.empty.title" = "Every story starts with a moment";
 "memories.empty.message" = "Save your first memory together.";
 "album.empty.title" = "No photos or videos yet";
-"album.placeholderNotice" = "Placeholder artwork — real photo upload arrives in Phase 3.";
+"album.placeholderNotice" = "Sample data: placeholder artwork, no real files.";
 
 /* Calendar */
 "calendar.today" = "Today";
@@ -364,3 +364,13 @@
 "data.deleteAccount.footer" = "Deletes your profile and devices and archives the shared space so nobody can access it.";
 "data.deleteAccount.confirmTitle" = "Permanently delete your account?";
 "data.deleteAccount.confirmMessage" = "This can't be undone. Your partner will lose access to the shared space.";
+
+/* Media (Phase 3) */
+"media.section" = "Photos";
+"media.photo" = "Memory photo";
+"media.addPhotos" = "Add photos";
+"media.selected %lld" = "%lld photos selected, uploaded when you save";
+"media.remove" = "Remove photo";
+"media.uploading" = "Uploading photos…";
+"media.error.tooLarge" = "This photo is too large. Please pick another.";
+"media.error.unreadable" = "This photo can't be read.";

@@ -60,7 +60,7 @@
 "memories.empty.title" = "Mọi câu chuyện đều bắt đầu từ một khoảnh khắc";
 "memories.empty.message" = "Hãy lưu lại kỷ niệm đầu tiên của hai bạn.";
 "album.empty.title" = "Chưa có ảnh hoặc video";
-"album.placeholderNotice" = "Ảnh minh họa tạm thời — tải ảnh thật sẽ có ở Phase 3.";
+"album.placeholderNotice" = "Dữ liệu mẫu: ảnh minh họa, chưa có tệp thật.";
 
 /* Calendar */
 "calendar.today" = "Hôm nay";
@@ -363,3 +363,13 @@
 "data.deleteAccount.footer" = "Xóa hồ sơ và thiết bị của bạn, lưu trữ không gian chung để không ai truy cập được nữa.";
 "data.deleteAccount.confirmTitle" = "Xóa vĩnh viễn tài khoản?";
 "data.deleteAccount.confirmMessage" = "Không thể hoàn tác. Người ấy sẽ không còn truy cập không gian chung.";
+
+/* Media (Phase 3) */
+"media.section" = "Ảnh";
+"media.photo" = "Ảnh kỷ niệm";
+"media.addPhotos" = "Thêm ảnh";
+"media.selected %lld" = "Đã chọn %lld ảnh, sẽ tải lên khi lưu";
+"media.remove" = "Bỏ ảnh";
+"media.uploading" = "Đang tải ảnh lên…";
+"media.error.tooLarge" = "Ảnh quá lớn. Hãy chọn ảnh khác.";
+"media.error.unreadable" = "Không đọc được ảnh này.";

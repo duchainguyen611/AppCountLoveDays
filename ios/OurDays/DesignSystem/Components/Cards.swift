@@ -42,13 +42,20 @@ struct CountdownCard: View {
 struct MemoryCard: View {
     @Environment(\.palette) private var palette
     let memory: Memory
+    var mediaRepository: MediaRepository?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            // Cover placeholder — real thumbnails arrive with media (Phase 3).
+            // Cover: first photo when available, otherwise the theme gradient.
             RoundedRectangle(cornerRadius: Radius.small, style: .continuous)
                 .fill(palette.heroGradient)
                 .frame(height: 120)
+                .overlay {
+                    if let mediaRepository, let first = memory.mediaIDs.first {
+                        MediaThumbnail(mediaID: first, repository: mediaRepository)
+                            .clipShape(RoundedRectangle(cornerRadius: Radius.small, style: .continuous))
+                    }
+                }
                 .overlay(alignment: .bottomTrailing) {
                     if memory.mediaCount > 0 {
                         Label { Text(memory.mediaCount, format: .number) } icon: { Image(systemName: "photo.on.rectangle") }

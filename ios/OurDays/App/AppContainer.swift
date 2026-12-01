@@ -10,6 +10,7 @@ final class AppContainer {
     let eventRepository: EventRepository
     let goalRepository: GoalRepository
     let interactionRepository: InteractionRepository
+    let mediaRepository: MediaRepository
     let clock: AppClock
     /// True when backed by Firebase; false for in-memory (Debug/previews/tests or missing config).
     let isLive: Bool
@@ -22,6 +23,7 @@ final class AppContainer {
         eventRepository: EventRepository,
         goalRepository: GoalRepository,
         interactionRepository: InteractionRepository,
+        mediaRepository: MediaRepository = InMemoryMediaRepository(),
         clock: AppClock = SystemClock(),
         isLive: Bool = false
     ) {
@@ -32,6 +34,7 @@ final class AppContainer {
         self.eventRepository = eventRepository
         self.goalRepository = goalRepository
         self.interactionRepository = interactionRepository
+        self.mediaRepository = mediaRepository
         self.clock = clock
         self.isLive = isLive
     }
@@ -72,6 +75,7 @@ final class AppContainer {
             eventRepository: content,
             goalRepository: content,
             interactionRepository: FirebaseInteractionRepository(),
+            mediaRepository: FirebaseMediaRepository(),
             isLive: true
         )
     }

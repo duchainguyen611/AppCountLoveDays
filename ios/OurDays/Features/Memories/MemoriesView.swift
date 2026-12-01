@@ -46,7 +46,7 @@ struct MemoriesView: View {
                     case .content(let content):
                         switch segment {
                         case .timeline: TimelineSection(groups: content.groups, container: container)
-                        case .album: AlbumSection(memories: content.memories)
+                        case .album: AlbumSection(memories: content.memories, mediaRepository: container.mediaRepository)
                         case .calendar: CalendarSection(viewModel: viewModel, today: today)
                         }
                     }
@@ -66,7 +66,7 @@ struct MemoriesView: View {
 }
 
 private struct TimelineSection: View {
-    @Environment(.palette) private var palette
+    @Environment(\.palette) private var palette
     let groups: [MemoriesViewModel.MonthGroup]
     let container: AppContainer
 
@@ -84,7 +84,7 @@ private struct TimelineSection: View {
                         NavigationLink {
                             MemoryDetailView(memory: memory, container: container)
                         } label: {
-                            MemoryCard(memory: memory)
+                            MemoryCard(memory: memory, mediaRepository: container.mediaRepository)
                         }
                         .buttonStyle(.plain)
                     }
@@ -95,15 +95,37 @@ private struct TimelineSection: View {
 }
 
 /// Album grid — placeholders until media upload/thumbnails land in Phase 3.
+private struct MediaSelection: Identifiable {
+    let id: String
+}
+
 private struct AlbumSection: View {
     @Environment(\.palette) private var palette
     let memories: [Memory]
+    let mediaRepository: MediaRepository
+    @State private var viewerSelection: String?
     private let columns = [GridItem(.adaptive(minimum: 100), spacing: Spacing.xs)]
 
     var body: some View {
-        let withMedia = memories.filter { $0.mediaCount > 0 }
-        if withMedia.isEmpty {
+        let mediaIDs = memories.flatMap(\.mediaIDs)
+        // Sample data (Debug) has counts but no uploaded files.
+        let withMedia = memories.filter { $0.mediaCount > 0 && $0.mediaIDs.isEmpty }
+        if mediaIDs.isEmpty && withMedia.isEmpty {
             EmptyStateView(systemImage: "photo.on.rectangle", title: "album.empty.title")
+        } else if !mediaIDs.isEmpty {
+            LazyVGrid(columns: columns, spacing: Spacing.xs) {
+                ForEach(mediaIDs, id: \.self) { id in
+                    Button { viewerSelection = id } label: {
+                        MediaThumbnail(mediaID: id, repository: mediaRepository)
+                            .aspectRatio(1, contentMode: .fill)
+                            .clipShape(RoundedRectangle(cornerRadius: Radius.small, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .fullScreenCover(item: Binding(get: { viewerSelection.map(MediaSelection.init) }, set: { viewerSelection = $0?.id })) { selection in
+                MediaViewer(mediaIDs: mediaIDs, selection: selection.id, repository: mediaRepository)
+            }
         } else {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text("album.placeholderNotice")

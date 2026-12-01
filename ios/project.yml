@@ -69,6 +69,7 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryAddUsageDescription: "Our Days lưu ảnh kỷ niệm vào thư viện khi bạn chọn tải xuống."
         NSFaceIDUsageDescription: "Our Days dùng Face ID để khóa nội dung riêng tư của hai bạn."
         NSCameraUsageDescription: "Our Days dùng camera chỉ để quét mã QR ghép đôi."
         CFBundleURLTypes:

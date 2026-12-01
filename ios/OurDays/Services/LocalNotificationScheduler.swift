@@ -106,9 +106,10 @@ final class NotificationCoordinator {
     private let scheduler: LocalNotificationScheduler
     private let planner = NotificationPlanner()
 
-    init(container: AppContainer, scheduler: LocalNotificationScheduler = LocalNotificationScheduler()) {
+    /// `scheduler` is optional so the default is created inside this main-actor initializer.
+    init(container: AppContainer, scheduler: LocalNotificationScheduler? = nil) {
         self.container = container
-        self.scheduler = scheduler
+        self.scheduler = scheduler ?? LocalNotificationScheduler()
     }
 
     func refresh() async {

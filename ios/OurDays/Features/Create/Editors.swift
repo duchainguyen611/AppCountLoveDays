@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 import OurDaysCore
 
@@ -79,8 +80,13 @@ struct MemoryEditorView: View {
     @State private var errorKey: LocalizedStringKey?
     @Environment(\.dismiss) private var dismiss
 
+    private let mediaRepository: MediaRepository
+    @State private var pickedItems: [PhotosPickerItem] = []
+    @State private var uploadProgress: Double?
+
     init(container: AppContainer, editing memory: Memory? = nil, type: MemoryType = .memory) {
         repository = container.memoryRepository
+        mediaRepository = container.mediaRepository
         existing = memory
         let today = LocalDate(container.clock.now, in: .current)
         let start = memory.map {
@@ -94,7 +100,7 @@ struct MemoryEditorView: View {
     var body: some View {
         EditorChrome(
             titleKey: existing == nil ? (draft.type == .journal ? "create.journal" : "create.memory") : "editor.edit",
-            canSave: draft.isValid, hasChanges: draft != initial, isSaving: isSaving, errorKey: errorKey, onSave: save
+            canSave: draft.isValid, hasChanges: draft != initial || !pickedItems.isEmpty, isSaving: isSaving, errorKey: errorKey, onSave: save
         ) {
             Section {
                 TextField("editor.memory.title", text: $draft.title)
@@ -118,22 +124,68 @@ struct MemoryEditorView: View {
             } footer: {
                 Text("editor.memory.location.footer")
             }
+            Section("media.section") {
+                if !draft.mediaIDs.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack {
+                            ForEach(draft.mediaIDs, id: \.self) { id in
+                                MediaThumbnail(mediaID: id, repository: mediaRepository)
+                                    .frame(width: 72, height: 72)
+                                    .clipShape(RoundedRectangle(cornerRadius: Radius.small, style: .continuous))
+                                    .overlay(alignment: .topTrailing) {
+                                        Button { draft.mediaIDs.removeAll { $0 == id } } label: {
+                                            Image(systemName: "xmark.circle.fill").symbolRenderingMode(.palette)
+                                                .foregroundStyle(.white, .black.opacity(0.6))
+                                        }
+                                        .accessibilityLabel(Text("media.remove"))
+                                    }
+                            }
+                        }
+                    }
+                }
+                MemoryPhotoPicker(items: $pickedItems, existingCount: draft.mediaIDs.count)
+                if let uploadProgress {
+                    ProgressView(value: uploadProgress) { Text("media.uploading") }
+                }
+            }
         }
     }
 
+    /// Uploads newly picked photos first; the memory is saved only after uploads succeed (spec §5.5).
     private func save() {
         isSaving = true
         errorKey = nil
         Task {
-            defer { isSaving = false }
+            defer {
+                isSaving = false
+                uploadProgress = nil
+            }
             do {
+                var final = draft
+                let items = pickedItems
+                for (index, item) in items.enumerated() {
+                    guard let raw = try await item.loadTransferable(type: Data.self) else { throw MediaError.unreadable }
+                    let prepared = try ImageCompressor.prepare(raw)
+                    let total = Double(items.count)
+                    let id = try await mediaRepository.uploadImage(original: prepared.original, thumbnail: prepared.thumbnail) { p in
+                        Task { @MainActor in uploadProgress = (Double(index) + p) / total }
+                    }
+                    final.mediaIDs.append(id)
+                    // Keep uploaded ids if a later photo fails, so retry doesn't re-upload them.
+                    draft.mediaIDs = final.mediaIDs
+                    pickedItems.removeFirst()
+                }
                 if let existing {
-                    _ = try await repository.updateMemory(existing, with: draft)
+                    _ = try await repository.updateMemory(existing, with: final)
                 } else {
-                    _ = try await repository.createMemory(draft)
+                    _ = try await repository.createMemory(final)
                 }
                 notifyContentChanged()
                 dismiss()
+            } catch MediaError.tooLarge {
+                errorKey = "media.error.tooLarge"
+            } catch MediaError.unreadable {
+                errorKey = "media.error.unreadable"
             } catch {
                 errorKey = error.userMessageKey
             }
