@@ -157,9 +157,3 @@ public struct NotificationPlanner: Sendable {
         return daily + unique.prefix(max(0, limit - daily.count))
     }
 }
-
-private func < (lhs: (LocalDate, Int, String), rhs: (LocalDate, Int, String)) -> Bool {
-    if lhs.0 != rhs.0 { return lhs.0 < rhs.0 }
-    if lhs.1 != rhs.1 { return lhs.1 < rhs.1 }
-    return lhs.2 < rhs.2
-}
