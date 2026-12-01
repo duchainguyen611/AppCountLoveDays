@@ -22,11 +22,13 @@ final class SessionStore {
     private let auth: AuthService
     private let coupleRepository: CoupleRepository
     private let defaults: UserDefaults
+    private let clearsDeviceData: Bool
 
-    init(auth: AuthService, coupleRepository: CoupleRepository, defaults: UserDefaults = .standard) {
+    init(auth: AuthService, coupleRepository: CoupleRepository, defaults: UserDefaults = .standard, clearsDeviceData: Bool = false) {
         self.auth = auth
         self.coupleRepository = coupleRepository
         self.defaults = defaults
+        self.clearsDeviceData = clearsDeviceData
     }
 
     func start() async {
@@ -55,7 +57,9 @@ final class SessionStore {
     /// Re-reads the active couple after creating a space, pairing or unlinking.
     func refreshCouple() async {
         do {
-            phase = try await coupleRepository.activeCouple() == nil ? .needsSpace : .ready
+            let hasCouple = try await coupleRepository.activeCouple() != nil
+            if !hasCouple && clearsDeviceData { WidgetSync.clear() }
+            phase = hasCouple ? .ready : .needsSpace
         } catch {
             // Offline / transient: go to the main UI, which shows cached data or a retry state.
             phase = .ready
@@ -64,7 +68,24 @@ final class SessionStore {
 
     func signOut() async {
         try? await auth.signOut()
+        finishSignOut()
+    }
+
+    func deleteAccount() async throws {
+        try await auth.deleteAccount()
+        finishSignOut()
+    }
+
+    private func finishSignOut() {
+        clearDeviceData()
         user = nil
         phase = .signedOut
+    }
+
+    /// Removes this device's copies of shared data: widget snapshot and scheduled reminders (spec §11.3).
+    private func clearDeviceData() {
+        guard clearsDeviceData else { return }
+        WidgetSync.clear()
+        LocalNotificationScheduler().removeAll()
     }
 }

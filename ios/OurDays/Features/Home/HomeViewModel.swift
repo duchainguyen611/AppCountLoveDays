@@ -40,13 +40,17 @@ final class HomeViewModel {
     private let memoryRepository: MemoryRepository
     private let eventRepository: EventRepository
     private let clock: AppClock
+    /// Off in unit tests and previews so they never touch the shared App Group.
+    private let syncsWidgets: Bool
 
     init(
         coupleRepository: CoupleRepository,
         memoryRepository: MemoryRepository,
         eventRepository: EventRepository,
-        clock: AppClock
+        clock: AppClock,
+        syncsWidgets: Bool = false
     ) {
+        self.syncsWidgets = syncsWidgets
         self.coupleRepository = coupleRepository
         self.memoryRepository = memoryRepository
         self.eventRepository = eventRepository
@@ -58,7 +62,8 @@ final class HomeViewModel {
             coupleRepository: container.coupleRepository,
             memoryRepository: container.memoryRepository,
             eventRepository: container.eventRepository,
-            clock: container.clock
+            clock: container.clock,
+            syncsWidgets: container.isLive
         )
     }
 
@@ -87,6 +92,7 @@ final class HomeViewModel {
 
             async let memories = memoryRepository.memories()
             async let events = eventRepository.events()
+            let allEvents = try await events
 
             state = .content(Content(
                 couple: couple,
@@ -95,9 +101,12 @@ final class HomeViewModel {
                 elapsedDays: elapsed,
                 breakdown: try counter.breakdown(on: today),
                 nextMilestone: MilestoneCalculator(startDate: couple.relationshipStartDate).nextDayMilestone(onOrAfter: today),
-                nextEvent: Self.nextEvent(in: try await events, today: today),
+                nextEvent: Self.nextEvent(in: allEvents, today: today),
                 recentMemories: Array(try await memories.prefix(3))
             ))
+            if syncsWidgets {
+                WidgetSync.update(couple: couple, me: me, partner: partner, events: allEvents, today: today)
+            }
         } catch {
             state = .error(error.userMessageKey)
         }

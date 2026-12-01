@@ -139,9 +139,7 @@
 
 /* Settings */
 "settings.section.couple" = "Cặp đôi";
-"settings.section.more" = "Khác";
 "settings.section.app" = "Ứng dụng";
-"settings.account" = "Hồ sơ & tài khoản";
 "settings.couple" = "Ghép đôi & ngày yêu";
 "settings.widget" = "Widget";
 "settings.security" = "Bảo mật & Face ID";
@@ -305,3 +303,63 @@
 "push.interaction.kiss" = "%@ gửi bạn một nụ hôn";
 "push.interaction.goodMorning" = "%@ chúc bạn buổi sáng tốt lành ☀️";
 "push.interaction.goodNight" = "%@ chúc bạn ngủ ngon 🌙";
+
+/* Editors (Phase 3) */
+"common.save" = "Lưu";
+"editor.edit" = "Sửa";
+"editor.delete" = "Xóa";
+"editor.more" = "Thêm";
+"editor.delete.confirm" = "Xóa kỷ niệm này? Người ấy cũng sẽ không thấy nữa.";
+"editor.discard.title" = "Bỏ các thay đổi chưa lưu?";
+"editor.discard" = "Bỏ thay đổi";
+"editor.keepEditing" = "Tiếp tục chỉnh sửa";
+"editor.date" = "Ngày";
+"editor.none" = "Không";
+"editor.notes" = "Ghi chú";
+"editor.memory.title" = "Tiêu đề (bắt buộc)";
+"editor.memory.body" = "Nội dung";
+"editor.memory.mood" = "Cảm xúc";
+"editor.memory.location" = "Địa điểm (tùy chọn)";
+"editor.memory.location.footer" = "Bạn tự nhập địa điểm. Our Days không theo dõi vị trí.";
+"editor.event.title" = "Tên sự kiện";
+"editor.event.kind" = "Loại";
+"editor.event.recurrence" = "Lặp lại";
+"editor.event.reminder" = "Nhắc trước";
+"editor.recurrence.none" = "Không lặp";
+"editor.recurrence.monthly" = "Hằng tháng";
+"editor.recurrence.yearly" = "Hằng năm";
+"editor.recurrence.monthEndNote" = "Tháng không có ngày này sẽ dùng ngày cuối tháng (ví dụ 29/2 → 28/2).";
+"editor.reminder.off" = "Không nhắc";
+"editor.reminder.sameDay" = "Đúng ngày";
+"editor.reminder.dayBefore" = "Trước 1 ngày";
+"editor.reminder.weekBefore" = "Trước 1 tuần";
+"editor.goal.title" = "Mục tiêu";
+"editor.goal.category" = "Nhóm";
+"editor.goal.hasDueDate" = "Đặt hạn";
+"editor.goal.dueDate" = "Hạn";
+"error.conflict" = "Người ấy vừa sửa nội dung này. Hãy tải lại rồi thử lại.";
+"error.permissionDenied" = "Bạn không có quyền thực hiện thao tác này.";
+
+/* Security, widget, data (Phase 5) */
+"settings.section.privacy" = "Quyền riêng tư";
+"security.lock.toggle" = "Khóa bằng Face ID";
+"security.lock.footer" = "Khóa ứng dụng trên iPhone này. Nếu Face ID không dùng được, bạn mở bằng mật mã máy.";
+"security.lock.enableReason" = "Xác nhận để bật khóa Our Days";
+"security.lock.unlockReason" = "Mở khóa Our Days";
+"security.lock.unlock" = "Mở khóa";
+"security.lock.unavailable" = "Máy chưa đặt mật mã nên không thể khóa ứng dụng.";
+"security.lock.failed" = "Chưa xác thực được. Hãy thử lại.";
+"security.widget.hide" = "Ẩn tên và sự kiện trên widget";
+"security.widget.footer" = "Widget chỉ hiện số ngày khi bật tùy chọn này.";
+"widget.howTo.title" = "Thêm widget";
+"widget.howTo.step1" = "Chạm và giữ màn hình chính đến khi biểu tượng rung.";
+"widget.howTo.step2" = "Chạm nút + ở góc trên, tìm “Our Days”.";
+"widget.howTo.step3" = "Chọn kích thước nhỏ, vừa hoặc lớn rồi chạm Thêm.";
+"widget.howTo.lockScreen" = "Màn hình khóa: chạm và giữ màn hình khóa → Tùy chỉnh → thêm widget Our Days để thấy số ngày yêu.";
+"data.export" = "Xuất dữ liệu (JSON)";
+"data.export.share" = "Chia sẻ tệp đã xuất";
+"data.export.footer" = "Gồm hồ sơ, thông tin cặp đôi, kỷ niệm, sự kiện và mục tiêu bạn có quyền xem. Tệp tạm được xóa khi rời màn hình.";
+"data.deleteAccount" = "Xóa tài khoản";
+"data.deleteAccount.footer" = "Xóa hồ sơ và thiết bị của bạn, lưu trữ không gian chung để không ai truy cập được nữa.";
+"data.deleteAccount.confirmTitle" = "Xóa vĩnh viễn tài khoản?";
+"data.deleteAccount.confirmMessage" = "Không thể hoàn tác. Người ấy sẽ không còn truy cập không gian chung.";

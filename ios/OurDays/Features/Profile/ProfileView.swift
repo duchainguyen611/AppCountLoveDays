@@ -1,25 +1,9 @@
 import SwiftUI
 
-/// Profile / Settings hub (spec §5.9). Sections not built yet appear as "coming soon" in Debug only.
+/// Profile / Settings hub (spec §5.9).
 struct ProfileView: View {
     let container: AppContainer
     @Environment(\.palette) private var palette
-
-    private struct Row: Identifiable {
-        let id: String
-        let systemImage: String
-        let titleKey: LocalizedStringKey
-        let phase: Int
-    }
-
-    private let pendingRows: [(header: LocalizedStringKey, rows: [Row])] = [
-        ("settings.section.more", [
-            Row(id: "account", systemImage: "person.fill", titleKey: "settings.account", phase: 5),
-            Row(id: "widget", systemImage: "square.grid.2x2.fill", titleKey: "settings.widget", phase: 5),
-            Row(id: "security", systemImage: "faceid", titleKey: "settings.security", phase: 5),
-            Row(id: "data", systemImage: "externaldrive.fill", titleKey: "settings.data", phase: 5),
-        ]),
-    ]
 
     var body: some View {
         NavigationStack {
@@ -29,21 +13,6 @@ struct ProfileView: View {
                         CoupleSettingsView(container: container)
                     } label: {
                         SettingsRow(systemImage: "heart.fill", title: "settings.couple")
-                    }
-                }
-
-                if FeatureFlags.showsUnfinishedFeatures {
-                    ForEach(pendingRows.indices, id: \.self) { index in
-                        let group = pendingRows[index]
-                        Section(group.header) {
-                            ForEach(group.rows) { row in
-                                NavigationLink {
-                                    ComingSoonView(title: row.titleKey, phase: row.phase)
-                                } label: {
-                                    SettingsRow(systemImage: row.systemImage, title: row.titleKey, value: "common.comingSoon")
-                                }
-                            }
-                        }
                     }
                 }
 
@@ -61,9 +30,27 @@ struct ProfileView: View {
                         }
                     }
                     NavigationLink {
+                        WidgetSettingsView()
+                    } label: {
+                        SettingsRow(systemImage: "square.grid.2x2.fill", title: "settings.widget")
+                    }
+                    NavigationLink {
                         AccessibilitySettingsView()
                     } label: {
                         SettingsRow(systemImage: "accessibility", title: "settings.accessibility")
+                    }
+                }
+
+                Section("settings.section.privacy") {
+                    NavigationLink {
+                        SecuritySettingsView()
+                    } label: {
+                        SettingsRow(systemImage: "faceid", title: "settings.security")
+                    }
+                    NavigationLink {
+                        DataSettingsView(container: container)
+                    } label: {
+                        SettingsRow(systemImage: "externaldrive.fill", title: "settings.data")
                     }
                 }
 
@@ -91,6 +78,7 @@ private extension Bundle {
 #Preview {
     ProfileView(container: .preview)
         .environment(ThemeStore())
+        .environment(AppLock())
         .environment(SessionStore(auth: InMemoryAuthService(), coupleRepository: AppContainer.preview.coupleRepository))
 }
 #endif

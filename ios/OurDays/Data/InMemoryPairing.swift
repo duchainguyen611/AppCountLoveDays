@@ -19,6 +19,7 @@ actor InMemoryAuthService: AuthService {
     }
 
     func signOut() async throws { user = nil }
+    func deleteAccount() async throws { user = nil }
 }
 
 actor InMemoryPairingRepository: PairingRepository {

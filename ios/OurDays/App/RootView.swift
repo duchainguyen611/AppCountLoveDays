@@ -7,7 +7,7 @@ struct RootView: View {
 
     init(container: AppContainer) {
         self.container = container
-        _session = State(initialValue: SessionStore(auth: container.authService, coupleRepository: container.coupleRepository))
+        _session = State(initialValue: SessionStore(auth: container.authService, coupleRepository: container.coupleRepository, clearsDeviceData: container.isLive))
     }
 
     var body: some View {
@@ -25,10 +25,16 @@ struct RootView: View {
                 MainTabView(container: container)
             }
         }
+        .overlay { AppLockOverlay() }
         .environment(session)
+        .environment(appLock)
         .animation(.easeInOut(duration: 0.3), value: session.phase)
         .task { await session.start() }
+        .onChange(of: scenePhase) { _, phase in appLock.scenePhaseChanged(phase) }
     }
+
+    @State private var appLock = AppLock()
+    @Environment(\.scenePhase) private var scenePhase
 }
 
 /// In-app splash after the static launch screen (spec §5.1).

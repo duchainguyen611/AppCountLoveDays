@@ -1,4 +1,5 @@
 import FirebaseAuth
+import FirebaseFunctions
 import Foundation
 
 /// Firebase Authentication backed by Sign in with Apple (spec §5.1). One Firebase UID per Apple ID.
@@ -17,5 +18,11 @@ final class FirebaseAuthService: AuthService, @unchecked Sendable {
     func signOut() async throws {
         await PushRegistrar.unregister()
         try Auth.auth().signOut()
+    }
+
+    func deleteAccount() async throws {
+        await PushRegistrar.unregister()
+        _ = try await FirebaseBootstrap.functions().httpsCallable("deleteAccount").call(["confirm": true])
+        try? Auth.auth().signOut()
     }
 }

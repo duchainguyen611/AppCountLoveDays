@@ -14,6 +14,8 @@ protocol AuthService: Sendable {
     /// Sign in with Apple ID token + the raw nonce used for the request.
     func signInWithApple(idToken: String, rawNonce: String, fullName: PersonNameComponents?) async throws -> AuthUser
     func signOut() async throws
+    /// Deletes the account and personal data server-side (App Store requirement), then signs out.
+    func deleteAccount() async throws
 }
 
 enum PairingFailureReason: String, Sendable {

@@ -140,9 +140,7 @@
 
 /* Settings */
 "settings.section.couple" = "Couple";
-"settings.section.more" = "More";
 "settings.section.app" = "App";
-"settings.account" = "Profile & account";
 "settings.couple" = "Pairing & start date";
 "settings.widget" = "Widgets";
 "settings.security" = "Security & Face ID";
@@ -306,3 +304,63 @@
 "push.interaction.kiss" = "%@ sent you a kiss";
 "push.interaction.goodMorning" = "%@ wishes you a good morning ☀️";
 "push.interaction.goodNight" = "%@ wishes you a good night 🌙";
+
+/* Editors (Phase 3) */
+"common.save" = "Save";
+"editor.edit" = "Edit";
+"editor.delete" = "Delete";
+"editor.more" = "More";
+"editor.delete.confirm" = "Delete this memory? Your partner won't see it anymore.";
+"editor.discard.title" = "Discard unsaved changes?";
+"editor.discard" = "Discard changes";
+"editor.keepEditing" = "Keep editing";
+"editor.date" = "Date";
+"editor.none" = "None";
+"editor.notes" = "Notes";
+"editor.memory.title" = "Title (required)";
+"editor.memory.body" = "Story";
+"editor.memory.mood" = "Mood";
+"editor.memory.location" = "Place (optional)";
+"editor.memory.location.footer" = "You type the place yourself. Our Days never tracks location.";
+"editor.event.title" = "Event name";
+"editor.event.kind" = "Type";
+"editor.event.recurrence" = "Repeat";
+"editor.event.reminder" = "Remind me";
+"editor.recurrence.none" = "Never";
+"editor.recurrence.monthly" = "Monthly";
+"editor.recurrence.yearly" = "Yearly";
+"editor.recurrence.monthEndNote" = "Months without this day use their last day (e.g. Feb 29 → Feb 28).";
+"editor.reminder.off" = "No reminder";
+"editor.reminder.sameDay" = "On the day";
+"editor.reminder.dayBefore" = "1 day before";
+"editor.reminder.weekBefore" = "1 week before";
+"editor.goal.title" = "Goal";
+"editor.goal.category" = "Category";
+"editor.goal.hasDueDate" = "Set a deadline";
+"editor.goal.dueDate" = "Deadline";
+"error.conflict" = "Your partner just changed this. Reload and try again.";
+"error.permissionDenied" = "You don't have permission to do that.";
+
+/* Security, widget, data (Phase 5) */
+"settings.section.privacy" = "Privacy";
+"security.lock.toggle" = "Lock with Face ID";
+"security.lock.footer" = "Locks the app on this iPhone. If Face ID is unavailable, use your device passcode.";
+"security.lock.enableReason" = "Confirm to turn on the Our Days lock";
+"security.lock.unlockReason" = "Unlock Our Days";
+"security.lock.unlock" = "Unlock";
+"security.lock.unavailable" = "Set a device passcode to lock the app.";
+"security.lock.failed" = "Not authenticated. Please try again.";
+"security.widget.hide" = "Hide names and events in widgets";
+"security.widget.footer" = "Widgets show only the day count when this is on.";
+"widget.howTo.title" = "Add a widget";
+"widget.howTo.step1" = "Touch and hold the Home Screen until icons jiggle.";
+"widget.howTo.step2" = "Tap + in the corner and search for “Our Days”.";
+"widget.howTo.step3" = "Pick small, medium or large and tap Add Widget.";
+"widget.howTo.lockScreen" = "Lock Screen: touch and hold the Lock Screen → Customize → add the Our Days widget.";
+"data.export" = "Export data (JSON)";
+"data.export.share" = "Share exported file";
+"data.export.footer" = "Includes your profile, couple details, memories, events and goals you can see. The temporary file is deleted when you leave.";
+"data.deleteAccount" = "Delete account";
+"data.deleteAccount.footer" = "Deletes your profile and devices and archives the shared space so nobody can access it.";
+"data.deleteAccount.confirmTitle" = "Permanently delete your account?";
+"data.deleteAccount.confirmMessage" = "This can't be undone. Your partner will lose access to the shared space.";

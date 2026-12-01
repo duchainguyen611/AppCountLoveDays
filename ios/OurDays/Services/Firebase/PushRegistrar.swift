@@ -50,7 +50,7 @@ extension Notification.Name {
 enum PushRegistrar {
     /// Stable per install; regenerated after reinstall (token rotation handled by re-registering).
     static var deviceID: String {
-        let key = "push.deviceID"
+        let key = "pushDeviceIdentifier"
         if let id = UserDefaults.standard.string(forKey: key) { return id }
         let id = UUID().uuidString
         UserDefaults.standard.set(id, forKey: key)
