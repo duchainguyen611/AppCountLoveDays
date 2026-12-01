@@ -37,7 +37,7 @@ struct NotificationSettingsView: View {
 
     /// Any change re-plans the schedule on this device only.
     private var signature: String {
-        "\(morningEnabled)\(morningMinutes)\(nightEnabled)\(nightMinutes)\(eventsEnabled)\(milestonesEnabled)\(soundEnabled)\(status.rawValue)"
+        "\(morningEnabled)\(morningMinutes)\(nightEnabled)\(nightMinutes)\(eventsEnabled)\(milestonesEnabled)\(soundEnabled)\(interactionsEnabled)\(status.rawValue)"
     }
 
     var body: some View {

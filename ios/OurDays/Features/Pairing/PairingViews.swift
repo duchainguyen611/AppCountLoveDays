@@ -6,6 +6,7 @@ struct SpaceChoiceView: View {
     let container: AppContainer
     let onDone: () async -> Void
     @Environment(\.palette) private var palette
+    @Environment(SessionStore.self) private var session
 
     var body: some View {
         NavigationStack {
