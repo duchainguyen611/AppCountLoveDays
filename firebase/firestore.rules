@@ -205,7 +205,15 @@ service cloud.firestore {
         allow delete: if member() && resource.data.uploaderId == request.auth.uid;
       }
 
-      // interactions (Phase 4: written only by sendInteraction), loveLetters / V2 … — closed.
+      // Interactions are written only by the sendInteraction function. Readable by their
+      // sender and recipient (inbox) — no seen/online/activity data exists (spec §1).
+      match /interactions/{interactionId} {
+        allow read: if member()
+          && (resource.data.senderId == request.auth.uid || resource.data.recipientId == request.auth.uid);
+        allow write: if false;
+      }
+
+      // V2 collections (loveLetters, questionSessions, checkIns, rewards) — closed until built.
       match /{rest=**} {
         allow read, write: if false;
       }

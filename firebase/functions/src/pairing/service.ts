@@ -324,6 +324,33 @@ export class PairingService {
     });
   }
 
+  /**
+   * Used by account deletion: archives whatever space the user is in (solo or active),
+   * clears `activeCoupleId` for every member and cancels open invites. Returns the archived id.
+   */
+  async leaveAnySpace(uid: string): Promise<string | null> {
+    return this.#store.runTransaction(async (tx) => {
+      const user = await tx.getUser(uid);
+      const couple = await currentCouple(tx, user);
+      const invites = await tx.findOpenInvitesByIssuer(uid);
+      if (!couple || couple.doc.status === "archived") {
+        for (const i of invites) tx.updateInvite(i.id, { status: "cancelled" });
+        if (user) tx.mergeUser(uid, { activeCoupleId: null });
+        return null;
+      }
+      const others = couple.doc.memberIds.filter((m) => m !== uid);
+      const otherUsers = await Promise.all(others.map(async (m) => ({ id: m, doc: await tx.getUser(m) })));
+      const now = this.#now();
+      tx.updateCouple(couple.id, { status: "archived", archivedAt: now, updatedAt: now });
+      tx.mergeUser(uid, { activeCoupleId: null });
+      for (const other of otherUsers) {
+        if (other.doc?.activeCoupleId === couple.id) tx.mergeUser(other.id, { activeCoupleId: null });
+      }
+      for (const i of invites) tx.updateInvite(i.id, { status: "cancelled" });
+      return couple.id;
+    });
+  }
+
   // MARK: Helpers
 
   #lookup(secret: InviteSecret): { field: "codeHash" | "tokenHash"; hash: string } {

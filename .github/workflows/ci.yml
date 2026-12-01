@@ -51,6 +51,12 @@ jobs:
         run: |
           brew install xcodegen
           command -v xcbeautify || brew install xcbeautify
+      # Firebase iOS SDK 13 needs a recent toolchain: use the newest Xcode on the runner.
+      - name: Select newest Xcode
+        run: |
+          echo "::notice title=Installed Xcodes::$(ls -d /Applications/Xcode*.app | tr '\n' ' ')"
+          LATEST=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$LATEST/Contents/Developer"
       - name: Environment
         run: |
           echo "::notice title=Xcode::$(xcodebuild -version | tr '\n' ' ')"

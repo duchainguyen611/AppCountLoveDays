@@ -106,6 +106,18 @@ describe("events and albums", () => {
   });
 });
 
+describe("interactions", () => {
+  it("sender and recipient read; nobody writes from the client", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), "couples/c1/interactions/i1"), { senderId: A, recipientId: B, type: "hug", clientRequestId: "r1" });
+    });
+    await assertSucceeds(getDoc(doc(fs(A), "couples/c1/interactions/i1")));
+    await assertSucceeds(getDoc(doc(fs(B), "couples/c1/interactions/i1")));
+    await assertFails(getDoc(doc(fs(C), "couples/c1/interactions/i1")));
+    await assertFails(setDoc(doc(fs(A), "couples/c1/interactions/i2"), { senderId: A, recipientId: B, type: "hug" }));
+  });
+});
+
 describe("media metadata and files", () => {
   const meta = (uid: string, id: string) => ({
     uploaderId: uid, storagePath: `couples/c1/media/${id}/original`, mimeType: "image/jpeg", sizeBytes: 1000, status: "pending", createdAt: now(),

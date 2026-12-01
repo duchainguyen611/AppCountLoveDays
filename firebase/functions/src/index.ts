@@ -1,6 +1,9 @@
 // Cloud Functions entry point (spec §13). Phase 2: couple space, pairing, unlink.
 import { initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
+import { FcmMessenger, FirestoreInteractionStore } from "./interactions/adapters.ts";
+import { InteractionService } from "./interactions/service.ts";
 import { defineSecret } from "firebase-functions/params";
 import { HttpsError, onCall, type CallableRequest } from "firebase-functions/v2/https";
 import { SecretHasher } from "./pairing/codes.ts";
@@ -141,4 +144,41 @@ export const approvePair = onCall(callableOptions, (request) =>
 
 export const unlinkCouple = onCall(callableOptions, (request) =>
   handle(async () => pairing().unlinkCouple(requireUid(request))),
+);
+
+// MARK: Interactions (Phase 4)
+
+let interactionService: InteractionService | undefined;
+function interactions(): InteractionService {
+  interactionService ??= new InteractionService({
+    store: new FirestoreInteractionStore(getFirestore()),
+    messenger: new FcmMessenger(),
+  });
+  return interactionService;
+}
+
+export const sendInteraction = onCall({ region: callableOptions.region, enforceAppCheck: callableOptions.enforceAppCheck }, (request) =>
+  handle(async () => {
+    const data = input(request);
+    return interactions().send(requireUid(request), { type: data.type, clientRequestId: data.clientRequestId });
+  }),
+);
+
+// MARK: Account deletion (Phase 5, App Store requirement)
+
+/**
+ * Archives the user's space (partner keeps nothing new; archived data is unreadable by Rules),
+ * deletes the profile and device tokens, then the Auth user. Retention of archived couple data
+ * is an open policy decision (docs/DECISIONS.md).
+ */
+export const deleteAccount = onCall(callableOptions, (request) =>
+  handle(async () => {
+    const uid = requireUid(request);
+    if (input(request).confirm !== true) throw new HttpsError("invalid-argument", "invalid-input", { reason: "invalid-input" });
+    await pairing().leaveAnySpace(uid);
+    const db = getFirestore();
+    await db.recursiveDelete(db.doc(`users/${uid}`));
+    await getAuth().deleteUser(uid);
+    return { ok: true };
+  }),
 );
