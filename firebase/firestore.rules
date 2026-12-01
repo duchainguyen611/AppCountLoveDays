@@ -1,11 +1,110 @@
 rules_version = '2';
 
-// Phase 0/1: DENY EVERYTHING. No client may read or write until the rules for each
-// collection are written together with their emulator tests (spec §13, §18.5).
-// Planned in Phase 2: users/{uid} (owner only), couples/{coupleId} (active members read;
-// memberIds/status only via Cloud Functions), invitations & pairRequests (backend only).
+// Our Days — Firestore Security Rules (spec §13).
+// Deny by default. Membership, couple status, invites and pair requests are written only by
+// Cloud Functions (Admin SDK). Subcollections of couples are opened feature by feature
+// (Phase 3+) together with emulator tests.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function validName(value) {
+      return value is string && value.size() > 0 && value.size() <= 60;
+    }
+
+    // The caller's current couple, if it is solo or active.
+    function myCoupleId() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('activeCoupleId', null);
+    }
+
+    function isLiveMember(couple) {
+      return signedIn()
+        && request.auth.uid in couple.memberIds
+        && couple.status in ['solo', 'active'];
+    }
+
+    // True if `uid` is the caller's partner in an active couple.
+    function isPartner(uid) {
+      let cid = myCoupleId();
+      return cid != null
+        && get(/databases/$(database)/documents/couples/$(cid)).data.status == 'active'
+        && uid in get(/databases/$(database)/documents/couples/$(cid)).data.memberIds;
+    }
+
+    // users/{uid}: owner edits profile fields only; activeCoupleId is backend-only.
+    match /users/{uid} {
+      allow read: if isSelf(uid) || (signedIn() && isPartner(uid));
+
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'avatarPath', 'createdAt', 'updatedAt'])
+        && validName(request.resource.data.displayName)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isSelf(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'avatarPath', 'updatedAt'])
+        && validName(request.resource.data.displayName)
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false; // via deleteAccount function (Phase 5)
+
+      // Device tokens for push (Phase 4) — owner only.
+      match /devices/{deviceId} {
+        allow read, delete: if isSelf(uid);
+        allow create, update: if isSelf(uid)
+          && request.resource.data.keys().hasOnly(['fcmToken', 'platform', 'pushPreferences', 'updatedAt'])
+          && request.resource.data.fcmToken is string
+          && request.resource.data.fcmToken.size() < 4096
+          && request.resource.data.platform == 'ios'
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      match /{rest=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // couples/{coupleId}: live members read; only `name` is editable by members.
+    // memberIds / status / relationshipStartDate / timezone change only through Cloud Functions.
+    match /couples/{coupleId} {
+      allow read: if isLiveMember(resource.data);
+
+      allow update: if isLiveMember(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'updatedAt'])
+        && validName(request.resource.data.name)
+        && request.resource.data.updatedAt == request.time;
+
+      allow create, delete: if false;
+
+      // memories, albums, media, events, goals, interactions… — Phase 3/4.
+      match /{rest=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Pair requests: the two parties can watch status; all writes go through functions.
+    match /pairRequests/{requestId} {
+      allow read: if signedIn()
+        && (resource.data.issuerId == request.auth.uid || resource.data.requesterId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // Backend-only collections.
+    match /invitations/{inviteId} {
+      allow read, write: if false;
+    }
+    match /rateLimits/{key} {
+      allow read, write: if false;
+    }
+
+    // Everything else.
     match /{document=**} {
       allow read, write: if false;
     }

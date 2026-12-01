@@ -10,8 +10,9 @@
 - Quyết định & giả định: [docs/DECISIONS.md](docs/DECISIONS.md)
 - Thay đổi: [CHANGELOG.md](CHANGELOG.md)
 
-**Trạng thái:** Phase 0 + Phase 1 (design system, điều hướng, mock UI). Chưa có backend thật.
+**Trạng thái:** Phase 0–1 xong về code; Phase 2 (đăng nhập, ghép đôi) có backend đã test và UI iOS.
 Mã Swift **chưa được biên dịch** — được viết trên Windows, không có Xcode. Xem phần "Đã kiểm chứng gì".
+Backend: xem [firebase/README.md](firebase/README.md).
 
 ## Cấu trúc
 
@@ -69,14 +70,14 @@ node scripts/check-contrast.mjs       # mọi cặp chữ/nền trong 10 palette
 
 | Kiểm tra | Kết quả |
 |---|---|
-| `node scripts/check-localization.mjs` | ✅ 168 key, vi + en đầy đủ |
+| `node scripts/check-localization.mjs` | ✅ 239 key, vi + en đầy đủ |
+| `firebase/functions`: `npm run typecheck`, `npm test`, `npm run build` | ✅ 25/25 test logic ghép đôi pass, build OK |
 | `node scripts/check-contrast.mjs` | ✅ 10 palette đạt ≥ 4.5:1 |
 | Giá trị kỳ vọng trong `OurDaysCoreTests` (185 ngày, 6 tháng 1 ngày, 200 ngày = 16/12/2026, 1 năm = 30/05/2027, cuối tháng, DST New York, ISO weekday) | ✅ kiểm chéo bằng bản port JS của cùng thuật toán |
 | Biên dịch Swift, `swift test`, `xcodebuild test`, Xcode Previews | ❌ **chưa chạy** — cần macOS |
-| Firestore/Storage emulator | ❌ chưa chạy — cần Firebase CLI + Java; Rules hiện deny-all |
+| Firestore Rules tests (emulator) | ❌ chưa chạy local — cần Java; job `functions` trong CI sẽ chạy |
 
 ## Firebase
 
-`firebase/` chỉ là khung: Rules **từ chối mọi truy cập**, functions chưa export gì. Không có project ID, secrets hay
-service account trong repo. Sao chép `firebase/.firebaserc.example` → `.firebaserc` (đã git-ignore) khi có project dev.
-Không deploy production / bật billing khi chưa được chủ dự án duyệt.
+Không có project ID, secrets hay service account trong repo. Không có `GoogleService-Info.plist` thì app iOS chạy
+bằng dữ liệu in-memory. Không deploy / bật billing khi chưa được chủ dự án duyệt. Chi tiết: [firebase/README.md](firebase/README.md).

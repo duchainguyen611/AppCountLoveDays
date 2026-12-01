@@ -19,6 +19,16 @@ Mục đánh dấu **[cần duyệt]** cần chủ dự án xác nhận trước
 | D-12 | Swift 5.10 language mode + strict concurrency `targeted`, Xcode 16+ | Tránh chặn bởi lỗi Swift 6 khi chưa build được; nâng lên Swift 6 sau khi build xanh | `project.yml` |
 | D-13 | Bundle ID `com.example.ourdays.app`, Team ID trống | Placeholder | **[cần duyệt]** owner điền |
 | D-14 | Lịch trong tab Memories dùng timezone thiết bị cho "hôm nay"; bộ đếm dùng timezone chung của cặp đôi | Lịch là góc nhìn cá nhân; bộ đếm phải giống nhau trên hai máy | — |
+| D-15 | Cloud Functions region **asia-southeast1** (Singapore) | Gần Việt Nam nhất trong các region phổ biến; phải khớp giữa `functions/src/index.ts` và `FirebaseBootstrap.functionsRegion` | Đổi ở cả 2 nơi **[cần duyệt]** |
+| D-16 | Khi B đã có không gian một mình và ghép với A: không gian của B được **lưu trữ (archived), không gộp, không xóa**; B phải tick xác nhận trước | Đặc tả §11.1 bước 6: không ghi đè âm thầm; chính sách merge chưa chốt | Thêm luồng merge sau **[cần duyệt]** |
+| D-17 | Hủy ghép → couple `archived`; Rules **không cho ai đọc** couple đã lưu trữ (kể cả thành viên cũ) | Nghiệm thu V1: "hủy ghép chặn truy cập mới"; chính sách đọc/xuất sau hủy ghép chưa chốt (§11.3) | Nới Rules hoặc thêm export trước khi hủy **[cần duyệt]** |
+| D-18 | Mã mời: 6 ký tự từ bảng 32 ký tự không gây nhầm (không 0/O/1/I), TTL 15', dùng 1 lần; QR chứa token 256-bit; chỉ lưu HMAC-SHA256 với secret `INVITE_HMAC_KEY` | Đặc tả §11.1 | — |
+| D-19 | Giới hạn tra mã: 10 lần / 10 phút / người dùng, tính cả lần sai | Chống dò mã; đếm trong transaction riêng nên lần thất bại vẫn bị tính | `DEFAULT_PAIRING_CONFIG` |
+| D-20 | Mỗi mã chỉ nhận **một** yêu cầu đang chờ; A từ chối → mã bị hủy; B tự hủy → mã dùng lại được | Xử lý "nhiều người nhập cùng mã" (§11.1) | `PairingService` |
+| D-21 | App Check **bắt buộc** cho functions đã deploy (tắt trong emulator); iOS dùng App Attest (Release) / Debug provider (Debug) | §11.1 chống lạm dụng | `enforceAppCheck` trong `index.ts` |
+| D-22 | Backend dùng TypeScript 5.9 (không dùng TS 7), Node 22 runtime; test bằng `node --test` chạy thẳng file .ts (Node ≥ 22.18) | TS 7 (bản Go) còn mới; không cần thêm framework test | `package.json` |
+| D-23 | Deep link `ourdays://pair?t=…` mới được **tạo và quét trong app**; mở link từ Camera hệ thống chưa xử lý | Universal link cần domain (§11.1); nhập tay/quét trong app là fallback | Thêm `.onOpenURL` sau |
+| D-24 | Bản live (có `GoogleService-Info.plist`): Auth + ghép đôi + couple dùng Firebase; kỷ niệm/sự kiện/mục tiêu/tương tác vẫn rỗng (in-memory) tới Phase 3–4 | Làm từng phase | `AppContainer.live()` |
 
 ## Chưa quyết (cần trước các phase sau)
 

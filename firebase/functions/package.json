@@ -1,13 +1,26 @@
 {
   "name": "ourdays-functions",
   "private": true,
-  "description": "Cloud Functions for Our Days (pairing, interactions, account). Implemented from Phase 2.",
+  "description": "Cloud Functions for Our Days: couple space, pairing, unlink (Phase 2).",
+  "type": "module",
   "main": "lib/index.js",
-  "engines": { "node": "22" },
+  "engines": {
+    "node": "22"
+  },
   "scripts": {
     "build": "tsc",
-    "test": "echo \"No backend tests yet (Phase 2)\""
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "test:rules": "node --test \"test-rules/**/*.test.ts\""
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/node": "^22.20.7",
+    "firebase": "^13.4.0",
+    "typescript": "~5.9.3"
+  }
 }

@@ -1,13 +1,28 @@
 import XCTest
 
-/// Smoke test for the 5-position navigation (spec §4): "+" opens a sheet and keeps the current tab.
+/// Smoke tests for the root flow and the 5-position navigation (spec §4).
 final class NavigationUITests: XCTestCase {
+    /// `-key value` launch arguments populate UserDefaults' argument domain.
+    private let skipOnboarding = ["-onboarding.completed", "YES"]
+
     override func setUp() {
         continueAfterFailure = false
     }
 
+    func testOnboardingSkipLeadsToApp() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-onboarding.completed", "NO"]
+        app.launch()
+        let skip = app.buttons["onboarding.skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 5))
+        skip.tap()
+        // Debug build is pre-signed-in with sample data → main tabs.
+        XCTAssertTrue(app.buttons["tab.home"].waitForExistence(timeout: 5))
+    }
+
     func testTabsAndCreateSheet() {
         let app = XCUIApplication()
+        app.launchArguments = skipOnboarding
         app.launch()
 
         let memories = app.buttons["tab.memories"]
@@ -31,7 +46,7 @@ final class NavigationUITests: XCTestCase {
 
     func testSoloStateShowsInviteCTA() {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTestingSolo"]
+        app.launchArguments = skipOnboarding + ["-uiTestingSolo"]
         app.launch()
         XCTAssertTrue(app.staticTexts["home.invite.title"].waitForExistence(timeout: 5))
     }

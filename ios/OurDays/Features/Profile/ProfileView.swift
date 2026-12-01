@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Profile / Settings hub (spec §5.9). Sections not built yet appear as "coming soon" in Debug only.
 struct ProfileView: View {
+    let container: AppContainer
     @Environment(\.palette) private var palette
 
     private struct Row: Identifiable {
@@ -12,13 +13,8 @@ struct ProfileView: View {
     }
 
     private let pendingRows: [(header: LocalizedStringKey, rows: [Row])] = [
-        ("settings.section.account", [
-            Row(id: "account", systemImage: "person.fill", titleKey: "settings.account", phase: 2),
-        ]),
-        ("settings.section.couple", [
-            Row(id: "couple", systemImage: "heart.fill", titleKey: "settings.couple", phase: 2),
-        ]),
         ("settings.section.more", [
+            Row(id: "account", systemImage: "person.fill", titleKey: "settings.account", phase: 5),
             Row(id: "widget", systemImage: "square.grid.2x2.fill", titleKey: "settings.widget", phase: 5),
             Row(id: "security", systemImage: "faceid", titleKey: "settings.security", phase: 5),
             Row(id: "data", systemImage: "externaldrive.fill", titleKey: "settings.data", phase: 5),
@@ -28,6 +24,14 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("settings.section.couple") {
+                    NavigationLink {
+                        CoupleSettingsView(container: container)
+                    } label: {
+                        SettingsRow(systemImage: "heart.fill", title: "settings.couple")
+                    }
+                }
+
                 if FeatureFlags.showsUnfinishedFeatures {
                     ForEach(pendingRows.indices, id: \.self) { index in
                         let group = pendingRows[index]
@@ -83,6 +87,10 @@ private extension Bundle {
     }
 }
 
+#if DEBUG
 #Preview {
-    ProfileView().environment(ThemeStore())
+    ProfileView(container: .preview)
+        .environment(ThemeStore())
+        .environment(SessionStore(auth: InMemoryAuthService(), coupleRepository: AppContainer.preview.coupleRepository))
 }
+#endif

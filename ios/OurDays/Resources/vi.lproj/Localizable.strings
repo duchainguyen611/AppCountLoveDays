@@ -138,7 +138,6 @@
 "mood.nostalgic" = "Bồi hồi";
 
 /* Settings */
-"settings.section.account" = "Tài khoản";
 "settings.section.couple" = "Cặp đôi";
 "settings.section.more" = "Khác";
 "settings.section.app" = "Ứng dụng";
@@ -201,3 +200,83 @@
 "a11y.counter %lld %@" = "%1$lld ngày yêu nhau, bắt đầu từ %2$@. Chạm để xem chi tiết.";
 "a11y.mediaCount %lld" = "%lld ảnh hoặc video";
 "a11y.goal.toggleHint" = "Chạm để đổi trạng thái hoàn thành";
+
+/* Onboarding & sign in (Phase 2) */
+"onboarding.1.title" = "Đếm từng ngày yêu";
+"onboarding.1.message" = "Mỗi ngày bên nhau đều được ghi nhớ, từ ngày đầu tiên.";
+"onboarding.2.title" = "Lưu giữ kỷ niệm";
+"onboarding.2.message" = "Ảnh, khoảnh khắc và những dịp quan trọng của hai bạn ở cùng một nơi.";
+"onboarding.3.title" = "Gần nhau hơn";
+"onboarding.3.message" = "Gửi yêu thương bằng một chạm. Không theo dõi, chỉ những gì bạn muốn chia sẻ.";
+"onboarding.skip" = "Bỏ qua";
+"onboarding.start" = "Bắt đầu";
+"signIn.legal" = "Khi tiếp tục, bạn đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư. Apple ID của bạn không được chia sẻ với người ấy.";
+"signIn.error" = "Không đăng nhập được. Vui lòng thử lại.";
+
+/* Couple space */
+"space.choice.title" = "Không gian của hai bạn";
+"space.choice.message" = "Bạn có thể tạo không gian rồi mời người ấy, nhập mã người ấy gửi, hoặc dùng một mình trước.";
+"space.choice.create" = "Tạo không gian & mời người ấy";
+"space.choice.create.detail" = "Chọn ngày bắt đầu yêu, rồi gửi mã mời hoặc QR.";
+"space.choice.join" = "Nhập mã / quét QR";
+"space.choice.join.detail" = "Người ấy đã tạo không gian và gửi mã cho bạn.";
+"space.choice.solo" = "Dùng một mình trước";
+"space.choice.solo.detail" = "Đếm ngày ngay, ghép đôi sau trong Cá nhân.";
+"setup.title" = "Thiết lập";
+"setup.section.you" = "Bạn";
+"setup.section.couple" = "Hai bạn";
+"setup.displayName" = "Tên hiển thị";
+"setup.coupleName" = "Tên cặp đôi";
+"setup.defaultCoupleName" = "Our little world";
+"setup.startDate" = "Ngày bắt đầu yêu";
+"setup.startDate.footer" = "Ngày bắt đầu được tính là ngày 0 và dùng chung cho cả hai người. Không thể chọn ngày trong tương lai.";
+"setup.timezone" = "Múi giờ";
+
+/* Pairing */
+"pairing.invite.title" = "Mời người ấy";
+"pairing.invite.instructions" = "Đưa mã này hoặc mã QR cho người ấy. Mã chỉ dùng được một lần.";
+"pairing.invite.expiresIn %lld %@" = "Hết hạn sau %1$lld:%2$@";
+"pairing.invite.generate" = "Tạo mã mới";
+"pairing.invite.copy" = "Sao chép";
+"pairing.invite.share" = "Chia sẻ";
+"pairing.invite.shareText %@" = "Mã ghép đôi Our Days của mình: %@ (hết hạn sau 15 phút)";
+"pairing.invite.later" = "Để sau";
+"pairing.invite.qrLabel" = "Mã QR ghép đôi";
+"pairing.request.incoming %@" = "%@ muốn ghép đôi với bạn";
+"pairing.request.approve" = "Đồng ý";
+"pairing.request.reject" = "Từ chối";
+"pairing.join.title" = "Nhập mã ghép đôi";
+"pairing.join.instructions" = "Nhập mã 6 ký tự người ấy gửi cho bạn.";
+"pairing.join.placeholder" = "ABC234";
+"pairing.join.scan" = "Quét mã QR";
+"pairing.join.startDateNote" = "Khi ghép đôi, bạn sẽ dùng chung ngày bắt đầu này.";
+"pairing.join.archiveSolo" = "Mình hiểu không gian một mình hiện tại sẽ được lưu trữ (không gộp, không xóa).";
+"pairing.join.confirm" = "Gửi yêu cầu ghép đôi";
+"pairing.join.waiting" = "Đang chờ người ấy xác nhận…";
+"pairing.join.cancelRequest" = "Hủy yêu cầu";
+"pairing.join.rejected" = "Yêu cầu chưa được chấp nhận";
+"pairing.success" = "Hai bạn đã ở bên nhau ♡";
+"pairing.error.invalidCode" = "Mã gồm 6 ký tự chữ và số. Vui lòng kiểm tra lại.";
+"pairing.error.invalidQR" = "Mã QR không phải mã ghép đôi Our Days.";
+"pairing.error.invalidStartDate" = "Ngày bắt đầu không hợp lệ.";
+"pairing.error.invalidTimezone" = "Múi giờ không hợp lệ.";
+"pairing.error.alreadyHasSpace" = "Bạn đã có không gian rồi.";
+"pairing.error.noCouple" = "Hãy tạo không gian trước khi mời.";
+"pairing.error.alreadyPaired" = "Tài khoản đã được ghép đôi.";
+"pairing.error.notPaired" = "Bạn chưa ghép đôi.";
+"pairing.error.inviteNotFound" = "Không tìm thấy mã. Hãy kiểm tra lại hoặc xin mã mới.";
+"pairing.error.expired" = "Mã đã hết hạn. Hãy tạo mã mới.";
+"pairing.error.inviteUsed" = "Mã này đã được sử dụng.";
+"pairing.error.selfPair" = "Bạn không thể ghép đôi với chính mình.";
+"pairing.error.soloSpaceExists" = "Hãy xác nhận việc lưu trữ không gian một mình hiện tại.";
+"pairing.error.unavailable" = "Một trong hai tài khoản không còn sẵn sàng để ghép đôi.";
+"pairing.error.rateLimited" = "Bạn thử quá nhiều lần. Vui lòng đợi vài phút.";
+"pairing.error.unauthenticated" = "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
+
+/* Couple settings */
+"settings.couple.info" = "Thông tin chung";
+"settings.couple.unlink" = "Hủy ghép đôi";
+"settings.couple.unlink.footer" = "Bạn có thể rời đi mà không cần người ấy đồng ý. Không gian chung sẽ được lưu trữ và cả hai không còn truy cập.";
+"settings.couple.unlink.confirmTitle" = "Hủy ghép đôi?";
+"settings.couple.unlink.confirmMessage" = "Cả hai sẽ mất quyền truy cập dữ liệu chung. Bản sao đã tải hoặc xuất trên máy người ấy không thể thu hồi.";
+"settings.signOut" = "Đăng xuất";

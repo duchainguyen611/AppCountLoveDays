@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] — 2026-12-01 — Phase 2 (auth & pairing)
+
+### Added
+- Cloud Functions (TypeScript 5.9, firebase-functions 7.4, firebase-admin 14.5): couple space, invites, preview, request/cancel, approve/reject, unlink. Pure `PairingService` + in-memory store with Firestore transaction semantics; 25 unit tests.
+- Firestore Rules for users/devices/couples/pairRequests, backend-only invitations/rateLimits; composite indexes; TTL on invitations; rules tests for the emulator.
+- iOS: onboarding, Sign in with Apple → Firebase Auth, `SessionStore` root flow, space choice, setup (start date, timezone), invite code + QR + countdown, QR scanner (VisionKit), join/preview/confirm/wait, approval, pairing animation, couple settings with unlink and sign out.
+- iOS Firebase services (Auth, Functions, Firestore, App Check) used only when `GoogleService-Info.plist` is present; Firebase iOS SDK 13.2 via SPM.
+- CI job for backend typecheck/tests/build and rules tests on the emulator.
+
+### Not verified
+- Swift still not compiled; Firestore rules tests not run locally (no Java).
+
 ## [Unreleased] — 2026-12-01 — Phase 0 + Phase 1
 
 ### Added

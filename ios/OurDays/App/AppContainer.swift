@@ -3,32 +3,44 @@ import Foundation
 /// Composition root: constructor injection of repository protocols (spec §10).
 @MainActor
 final class AppContainer {
+    let authService: AuthService
+    let pairingRepository: PairingRepository
     let coupleRepository: CoupleRepository
     let memoryRepository: MemoryRepository
     let eventRepository: EventRepository
     let goalRepository: GoalRepository
     let interactionRepository: InteractionRepository
     let clock: AppClock
+    /// True when backed by Firebase; false for in-memory (Debug/previews/tests or missing config).
+    let isLive: Bool
 
     init(
+        authService: AuthService,
+        pairingRepository: PairingRepository,
         coupleRepository: CoupleRepository,
         memoryRepository: MemoryRepository,
         eventRepository: EventRepository,
         goalRepository: GoalRepository,
         interactionRepository: InteractionRepository,
-        clock: AppClock = SystemClock()
+        clock: AppClock = SystemClock(),
+        isLive: Bool = false
     ) {
+        self.authService = authService
+        self.pairingRepository = pairingRepository
         self.coupleRepository = coupleRepository
         self.memoryRepository = memoryRepository
         self.eventRepository = eventRepository
         self.goalRepository = goalRepository
         self.interactionRepository = interactionRepository
         self.clock = clock
+        self.isLive = isLive
     }
 
-    /// Phase 1: no backend. Debug uses sample data; Release starts empty.
-    /// Phase 2 replaces this with Firebase-backed repositories.
+    /// Firebase when `GoogleService-Info.plist` is present; otherwise in-memory.
     static func makeDefault() -> AppContainer {
+        if FirebaseBootstrap.configureIfAvailable() {
+            return live()
+        }
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-uiTestingSolo") {
             return sample(couple: SampleData.soloCouple)
@@ -37,6 +49,8 @@ final class AppContainer {
         #else
         let placeholder = UserProfile(id: "local", displayName: "", nickname: nil)
         return AppContainer(
+            authService: InMemoryAuthService(),
+            pairingRepository: InMemoryPairingRepository(),
             coupleRepository: InMemoryCoupleRepository(user: placeholder, couple: nil, profiles: [placeholder]),
             memoryRepository: InMemoryMemoryRepository(),
             eventRepository: InMemoryEventRepository(),
@@ -46,14 +60,31 @@ final class AppContainer {
         #endif
     }
 
-    #if DEBUG
-    static func sample(couple: Couple = SampleData.couple, clock: AppClock = SystemClock()) -> AppContainer {
+    /// Phase 2: auth, pairing and couple come from Firebase. Memories, events, goals and
+    /// interactions stay in-memory (empty) until Phase 3–4.
+    private static func live() -> AppContainer {
         AppContainer(
+            authService: FirebaseAuthService(),
+            pairingRepository: FirebasePairingRepository(),
+            coupleRepository: FirestoreCoupleRepository(),
+            memoryRepository: InMemoryMemoryRepository(),
+            eventRepository: InMemoryEventRepository(),
+            goalRepository: InMemoryGoalRepository(),
+            interactionRepository: InMemoryInteractionRepository(isPaired: false),
+            isLive: true
+        )
+    }
+
+    #if DEBUG
+    static func sample(couple: Couple? = SampleData.couple, clock: AppClock = SystemClock()) -> AppContainer {
+        AppContainer(
+            authService: InMemoryAuthService(user: AuthUser(uid: SampleData.me.id, displayName: SampleData.me.displayName)),
+            pairingRepository: InMemoryPairingRepository(clock: clock),
             coupleRepository: InMemoryCoupleRepository(user: SampleData.me, couple: couple, profiles: [SampleData.me, SampleData.partner]),
             memoryRepository: InMemoryMemoryRepository(items: SampleData.memories),
             eventRepository: InMemoryEventRepository(items: SampleData.events),
             goalRepository: InMemoryGoalRepository(items: SampleData.goals, clock: clock),
-            interactionRepository: InMemoryInteractionRepository(received: SampleData.inbox, isPaired: couple.isPaired),
+            interactionRepository: InMemoryInteractionRepository(received: SampleData.inbox, isPaired: couple?.isPaired ?? false),
             clock: clock
         )
     }

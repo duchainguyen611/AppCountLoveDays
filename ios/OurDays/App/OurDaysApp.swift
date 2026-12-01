@@ -7,7 +7,7 @@ struct OurDaysApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MainTabView(container: container)
+            RootView(container: container)
                 .environment(themeStore)
                 .environment(\.palette, themeStore.palette)
                 .preferredColorScheme(themeStore.colorScheme)

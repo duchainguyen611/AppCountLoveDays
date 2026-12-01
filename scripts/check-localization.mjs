@@ -11,7 +11,8 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = join(root, "ios", "OurDays");
 const PREFIXES = ["app", "a11y", "album", "calendar", "common", "countdown", "counter", "create", "error", "event",
-  "goal", "home", "inbox", "interaction", "memories", "milestone", "mood", "notif", "settings", "tab", "theme", "us"];
+  "goal", "home", "inbox", "interaction", "memories", "milestone", "mood", "notif", "onboarding", "pairing", "settings",
+  "setup", "signIn", "space", "tab", "theme", "us"];
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);

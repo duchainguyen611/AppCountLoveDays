@@ -23,6 +23,9 @@ settings:
 packages:
   OurDaysCore:
     path: Packages/OurDaysCore
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 13.2.0   # checked 2026-12-01; verify Xcode compatibility before bumping
 
 targets:
   OurDays:
@@ -32,6 +35,21 @@ targets:
       - path: OurDays
     dependencies:
       - package: OurDaysCore
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
+      - package: Firebase
+        product: FirebaseFunctions
+      - package: Firebase
+        product: FirebaseAppCheck
+    entitlements:
+      path: OurDays/OurDays.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+        com.apple.developer.devicecheck.appattest-environment: production
     info:
       path: OurDays/Info.plist
       properties:
@@ -44,6 +62,10 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: "Our Days dùng camera chỉ để quét mã QR ghép đôi."
+        CFBundleURLTypes:
+          - CFBundleURLName: pairing
+            CFBundleURLSchemes: [ourdays]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.ourdays.app

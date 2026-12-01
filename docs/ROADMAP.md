@@ -37,12 +37,20 @@ Ký hiệu: ✅ xong và đã kiểm chứng · 🟡 xong phần code, **chưa b
 
 ## Phase 2 — Auth, onboarding, pairing, Home thật
 
-- Sign in with Apple + Firebase Auth; onboarding 3 trang (không xin mọi quyền ngay).
-- Callable functions `createInvite`, `requestPair`, `approvePair`, `cancelInvite`, `unlinkCouple` (mã 6 ký tự, TTL 15', lưu hash/HMAC, rate limit, transaction).
-- Firestore Rules cho `users`, `couples`, `invitations`, `pairRequests` + emulator tests (A, B, outsider C, đã hủy ghép, chưa đăng nhập).
-- `FirebaseCoupleRepository` thay cho in-memory; listeners theo màn hình.
+| Hạng mục | Trạng thái |
+|---|---|
+| Callable functions: `createCoupleSpace`, `createInvite`, `cancelInvite`, `previewInvite`, `requestPair`, `cancelPairRequest`, `approvePair`, `rejectPair`, `unlinkCouple` | ✅ typecheck + build; logic có **25 test pass** (`npm test`) |
+| Mã 6 ký tự/TTL 15'/dùng 1 lần, token QR 256-bit, chỉ lưu HMAC, rate limit, transaction, idempotent, race | ✅ có test |
+| Firestore Rules (`users`, `devices`, `couples`, `pairRequests`, backend-only collections) + indexes + TTL | 🟡 viết xong; test Rules (A, B, outsider, đã hủy ghép, ẩn danh) **chưa chạy** — cần Java; CI sẽ chạy |
+| iOS: onboarding 3 trang, Sign in with Apple (nonce), `SessionStore` điều hướng gốc | 🟡 |
+| iOS: chọn tạo / nhập mã / dùng một mình, thiết lập ngày yêu, tạo mã + QR + đếm ngược, quét QR, xác nhận hai chiều, hiệu ứng ghép đôi, hủy ghép, đăng xuất | 🟡 |
+| iOS: `FirebaseAuthService`, `FirebasePairingRepository` (callables + listeners), `FirestoreCoupleRepository`, App Check | 🟡 chỉ dùng khi có `GoogleService-Info.plist` |
+| Unit test iOS cho ViewModel ghép đôi + SessionStore | 🟡 viết xong, chưa chạy |
+| Mở deep link từ Camera hệ thống | ⏳ (D-23) |
+| Firebase project dev, Sign in with Apple capability, App Attest, Blaze, `INVITE_HMAC_KEY` | 🔒 chủ dự án |
+
 - **Acceptance:** hai UID ghép được; cả hai thấy cùng ngày yêu; outsider bị từ chối; counter + rules có test.
-- **Blocker:** cần Mac + Xcode, Firebase project dev, Java (Firestore emulator), Apple Developer (Sign in with Apple capability).
+  → Logic backend ✅; nghiệm thu đầu-cuối trên 2 iPhone **chưa thể** (cần Mac, Firebase project, Apple Developer).
 
 ## Phase 3 — Memories, album, editor, calendar, goals (CRUD thật, media, offline)
 ## Phase 4 — Tương tác (FCM/APNs), local notifications sáng/tối, Settings

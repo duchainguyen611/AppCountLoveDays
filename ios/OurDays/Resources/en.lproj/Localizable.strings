@@ -139,7 +139,6 @@
 "mood.nostalgic" = "Nostalgic";
 
 /* Settings */
-"settings.section.account" = "Account";
 "settings.section.couple" = "Couple";
 "settings.section.more" = "More";
 "settings.section.app" = "App";
@@ -202,3 +201,83 @@
 "a11y.counter %lld %@" = "%1$lld days in love, since %2$@. Tap for details.";
 "a11y.mediaCount %lld" = "%lld photos or videos";
 "a11y.goal.toggleHint" = "Tap to toggle completion";
+
+/* Onboarding & sign in (Phase 2) */
+"onboarding.1.title" = "Count every day";
+"onboarding.1.message" = "Every day together is remembered, starting from day one.";
+"onboarding.2.title" = "Keep your memories";
+"onboarding.2.message" = "Photos, moments and special dates of you two, in one place.";
+"onboarding.3.title" = "Closer together";
+"onboarding.3.message" = "Send love with one tap. No tracking — only what you choose to share.";
+"onboarding.skip" = "Skip";
+"onboarding.start" = "Get started";
+"signIn.legal" = "By continuing you agree to the Terms of Use and Privacy Policy. Your Apple ID is never shared with your partner.";
+"signIn.error" = "Couldn't sign in. Please try again.";
+
+/* Couple space */
+"space.choice.title" = "Your shared space";
+"space.choice.message" = "Create a space and invite your partner, enter the code they sent, or start on your own.";
+"space.choice.create" = "Create a space & invite";
+"space.choice.create.detail" = "Pick your start date, then share a code or QR.";
+"space.choice.join" = "Enter code / scan QR";
+"space.choice.join.detail" = "Your partner already created a space and sent you a code.";
+"space.choice.solo" = "Start on my own";
+"space.choice.solo.detail" = "Count days now, pair later from Profile.";
+"setup.title" = "Setup";
+"setup.section.you" = "You";
+"setup.section.couple" = "The two of you";
+"setup.displayName" = "Display name";
+"setup.coupleName" = "Couple name";
+"setup.defaultCoupleName" = "Our little world";
+"setup.startDate" = "Start date";
+"setup.startDate.footer" = "The start date counts as day 0 and is shared by both of you. Future dates are not allowed.";
+"setup.timezone" = "Timezone";
+
+/* Pairing */
+"pairing.invite.title" = "Invite your partner";
+"pairing.invite.instructions" = "Give this code or QR to your partner. It can be used once.";
+"pairing.invite.expiresIn %lld %@" = "Expires in %1$lld:%2$@";
+"pairing.invite.generate" = "New code";
+"pairing.invite.copy" = "Copy";
+"pairing.invite.share" = "Share";
+"pairing.invite.shareText %@" = "My Our Days pairing code: %@ (expires in 15 minutes)";
+"pairing.invite.later" = "Later";
+"pairing.invite.qrLabel" = "Pairing QR code";
+"pairing.request.incoming %@" = "%@ wants to pair with you";
+"pairing.request.approve" = "Accept";
+"pairing.request.reject" = "Decline";
+"pairing.join.title" = "Enter pairing code";
+"pairing.join.instructions" = "Enter the 6-character code your partner sent you.";
+"pairing.join.placeholder" = "ABC234";
+"pairing.join.scan" = "Scan QR code";
+"pairing.join.startDateNote" = "After pairing, you will share this start date.";
+"pairing.join.archiveSolo" = "I understand my current solo space will be archived (not merged, not deleted).";
+"pairing.join.confirm" = "Send pairing request";
+"pairing.join.waiting" = "Waiting for your partner to accept…";
+"pairing.join.cancelRequest" = "Cancel request";
+"pairing.join.rejected" = "The request was not accepted";
+"pairing.success" = "You're together ♡";
+"pairing.error.invalidCode" = "Codes have 6 letters and digits. Please check again.";
+"pairing.error.invalidQR" = "This QR code is not an Our Days pairing code.";
+"pairing.error.invalidStartDate" = "Invalid start date.";
+"pairing.error.invalidTimezone" = "Invalid timezone.";
+"pairing.error.alreadyHasSpace" = "You already have a space.";
+"pairing.error.noCouple" = "Create a space before inviting.";
+"pairing.error.alreadyPaired" = "This account is already paired.";
+"pairing.error.notPaired" = "You are not paired.";
+"pairing.error.inviteNotFound" = "Code not found. Check it or ask for a new one.";
+"pairing.error.expired" = "This code has expired. Create a new one.";
+"pairing.error.inviteUsed" = "This code has already been used.";
+"pairing.error.selfPair" = "You can't pair with yourself.";
+"pairing.error.soloSpaceExists" = "Please confirm archiving your current solo space.";
+"pairing.error.unavailable" = "One of the accounts is no longer available for pairing.";
+"pairing.error.rateLimited" = "Too many attempts. Please wait a few minutes.";
+"pairing.error.unauthenticated" = "Your session expired. Please sign in again.";
+
+/* Couple settings */
+"settings.couple.info" = "Shared details";
+"settings.couple.unlink" = "Unpair";
+"settings.couple.unlink.footer" = "You can leave without your partner's approval. The shared space is archived and neither of you can access it.";
+"settings.couple.unlink.confirmTitle" = "Unpair?";
+"settings.couple.unlink.confirmMessage" = "Both of you lose access to shared data. Copies already downloaded or exported on your partner's device cannot be revoked.";
+"settings.signOut" = "Sign out";

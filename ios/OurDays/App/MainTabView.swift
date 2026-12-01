@@ -42,7 +42,7 @@ struct MainTabView: View {
             UsView(container: container)
                 .tag(AppTab.us)
                 .toolbar(.hidden, for: .tabBar)
-            ProfileView()
+            ProfileView(container: container)
                 .tag(AppTab.profile)
                 .toolbar(.hidden, for: .tabBar)
         }

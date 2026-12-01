@@ -62,3 +62,35 @@ extension EventKind {
         }
     }
 }
+
+extension PairingFailureReason {
+    /// User-facing message. Never shows raw server text (spec §14).
+    var messageKey: LocalizedStringKey {
+        switch self {
+        case .invalidInput: "pairing.error.invalidCode"
+        case .invalidStartDate: "pairing.error.invalidStartDate"
+        case .invalidTimezone: "pairing.error.invalidTimezone"
+        case .alreadyHasSpace: "pairing.error.alreadyHasSpace"
+        case .noCouple: "pairing.error.noCouple"
+        case .alreadyPaired: "pairing.error.alreadyPaired"
+        case .notPaired: "pairing.error.notPaired"
+        case .inviteNotFound: "pairing.error.inviteNotFound"
+        case .inviteExpired, .requestExpired: "pairing.error.expired"
+        case .inviteUsed, .requestClosed: "pairing.error.inviteUsed"
+        case .selfPair: "pairing.error.selfPair"
+        case .soloSpaceExists: "pairing.error.soloSpaceExists"
+        case .issuerUnavailable, .requesterUnavailable: "pairing.error.unavailable"
+        case .rateLimited: "pairing.error.rateLimited"
+        case .unauthenticated: "pairing.error.unauthenticated"
+        case .offline: "error.offline"
+        case .requestNotFound, .notIssuer, .notRequester, .codeCollision, .unknown: "error.generic"
+        }
+    }
+}
+
+extension Error {
+    /// Pairing-aware variant of `userMessageKey`.
+    var pairingMessageKey: LocalizedStringKey {
+        (self as? PairingFailure)?.reason.messageKey ?? userMessageKey
+    }
+}

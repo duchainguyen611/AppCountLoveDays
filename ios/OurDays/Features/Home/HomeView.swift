@@ -7,9 +7,11 @@ struct HomeView: View {
     @State private var viewModel: HomeViewModel
     @State private var interactions: InteractionSender
     @State private var showsCounterDetail = false
+    private let container: AppContainer
     private let openMemories: () -> Void
 
     init(container: AppContainer, openMemories: @escaping () -> Void = {}) {
+        self.container = container
         _viewModel = State(initialValue: HomeViewModel(container: container))
         _interactions = State(initialValue: InteractionSender(repository: container.interactionRepository))
         self.openMemories = openMemories
@@ -130,7 +132,7 @@ struct HomeView: View {
                 .foregroundStyle(palette.textSecondary)
             if FeatureFlags.isVisible(.pairing) {
                 NavigationLink {
-                    ComingSoonView(title: "home.invite.cta", phase: Feature.pairing.phase)
+                    CreateInviteView(container: container) { await viewModel.load() }
                 } label: {
                     Text("home.invite.cta")
                 }
