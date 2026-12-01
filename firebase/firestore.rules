@@ -213,7 +213,21 @@ service cloud.firestore {
         allow write: if false;
       }
 
-      // V2 collections (loveLetters, questionSessions, checkIns, rewards) — closed until built.
+      // V2 (spec §7): written only by Cloud Functions. Sealed letters carry no body (it lives in
+      // backend-only letterBodies); question sessions carry answers only after both replied.
+      match /loveLetters/{letterId} {
+        allow read: if member()
+          && (resource.data.authorId == request.auth.uid || resource.data.recipientId == request.auth.uid);
+        allow write: if false;
+      }
+      match /questionSessions/{dateKey} {
+        allow read: if member();
+        allow write: if false;
+      }
+      match /checkIns/{dateKey} {
+        allow read: if member();
+        allow write: if false;
+      }
       match /{rest=**} {
         allow read, write: if false;
       }

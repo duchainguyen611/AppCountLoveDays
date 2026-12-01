@@ -33,7 +33,8 @@ export type PairingReason =
   | "not-issuer"
   | "not-requester"
   | "rate-limited"
-  | "code-collision";
+  | "code-collision"
+  | "letter-locked";
 
 export class PairingError extends Error {
   readonly code: PairingErrorCode;

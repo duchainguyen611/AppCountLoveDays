@@ -20,6 +20,7 @@ final class HomeViewModel {
         let nextMilestone: UpcomingMilestone
         let nextEvent: UpcomingEvent?
         let recentMemories: [Memory]
+        var specialOccasion: SpecialOccasion? = nil
 
         var isPaired: Bool { couple.isPaired && partner != nil }
     }
@@ -102,7 +103,12 @@ final class HomeViewModel {
                 breakdown: try counter.breakdown(on: today),
                 nextMilestone: MilestoneCalculator(startDate: couple.relationshipStartDate).nextDayMilestone(onOrAfter: today),
                 nextEvent: Self.nextEvent(in: allEvents, today: today),
-                recentMemories: Array(try await memories.prefix(3))
+                recentMemories: Array(try await memories.prefix(3)),
+                specialOccasion: SpecialOccasionDetector.occasion(
+                    on: today,
+                    startDate: couple.relationshipStartDate,
+                    birthdays: allEvents.filter { $0.kind == .birthday }.map { (name: $0.title, date: $0.date) }
+                )
             ))
             if syncsWidgets {
                 WidgetSync.update(couple: couple, me: me, partner: partner, events: allEvents, today: today)

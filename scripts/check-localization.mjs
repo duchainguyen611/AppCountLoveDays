@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = join(root, "ios", "OurDays");
 const PREFIXES = ["app", "a11y", "album", "calendar", "common", "countdown", "counter", "create", "error", "event",
   "goal", "home", "inbox", "interaction", "media", "memories", "milestone", "mood", "notif", "onboarding", "pairing", "settings",
-  "data", "editor", "push", "security", "setup", "signIn", "space", "tab", "theme", "us", "widget"];
+  "data", "editor", "push", "security", "setup", "signIn", "space", "tab", "theme", "us", "v2", "badge", "special", "widget"];
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
@@ -28,7 +28,7 @@ const normSwift = (s) => s.replace(INTERPOLATION, "%");
 const normKey = (s) => s.replace(SPECIFIER, "%");
 const keyRe = new RegExp(`^(${PREFIXES.join("|")})\\.[A-Za-z0-9_.]+( .*)?$`);
 // Lines whose literals are identifiers, not localization keys.
-const SKIP_LINE = /accessibilityIdentifier\(|forKey:|static let \w+ = "|UserDefaults\(suiteName/;
+const SKIP_LINE = /accessibilityIdentifier\(|AppStorage\(|forKey:|static let \w+ = "|UserDefaults\(suiteName/;
 
 const used = new Map(); // normalized key -> first location
 for (const file of walk(srcDir)) {

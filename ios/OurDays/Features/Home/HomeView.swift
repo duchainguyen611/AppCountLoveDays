@@ -7,6 +7,7 @@ struct HomeView: View {
     @State private var viewModel: HomeViewModel
     @State private var interactions: InteractionSender
     @State private var showsCounterDetail = false
+    @AppStorage("special.enabled") private var specialModeEnabled = true
     private let container: AppContainer
     private let openMemories: () -> Void
 
@@ -88,6 +89,9 @@ struct HomeView: View {
 
     @ViewBuilder
     private func loaded(_ content: HomeViewModel.Content) -> some View {
+        if specialModeEnabled, let occasion = content.specialOccasion {
+            SpecialOccasionBanner(occasion: occasion)
+        }
         LoveCounterView(
             firstName: content.me.displayName,
             secondName: content.partner?.displayName,

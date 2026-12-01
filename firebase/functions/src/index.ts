@@ -4,6 +4,8 @@ import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import { FcmMessenger, FirestoreInteractionStore } from "./interactions/adapters.ts";
 import { InteractionService } from "./interactions/service.ts";
+import { FirestoreDocStore } from "./v2/docStore.ts";
+import { V2Service } from "./v2/service.ts";
 import { defineSecret } from "firebase-functions/params";
 import { HttpsError, onCall, type CallableRequest } from "firebase-functions/v2/https";
 import { SecretHasher } from "./pairing/codes.ts";
@@ -182,3 +184,40 @@ export const deleteAccount = onCall(callableOptions, (request) =>
     return { ok: true };
   }),
 );
+
+// MARK: V2 emotional features (spec §7)
+
+let v2Service: V2Service | undefined;
+function v2(): V2Service {
+  v2Service ??= new V2Service({ store: new FirestoreDocStore(getFirestore()) });
+  return v2Service;
+}
+const v2Options = { region: callableOptions.region, enforceAppCheck: callableOptions.enforceAppCheck };
+
+export const writeLetter = onCall(v2Options, (request) =>
+  handle(async () => {
+    const data = input(request);
+    return v2().writeLetter(requireUid(request), { body: data.body, openMode: data.openMode, openOn: data.openOn });
+  }),
+);
+export const openLetter = onCall(v2Options, (request) =>
+  handle(async () => v2().openLetter(requireUid(request), str(input(request), "letterId", 128))),
+);
+export const openRandomLetter = onCall(v2Options, (request) =>
+  handle(async () => ({ letter: await v2().openRandomLetter(requireUid(request)) })),
+);
+export const deleteLetter = onCall(v2Options, (request) =>
+  handle(async () => {
+    await v2().deleteLetter(requireUid(request), str(input(request), "letterId", 128));
+    return { ok: true };
+  }),
+);
+export const todayQuestion = onCall(v2Options, (request) => handle(async () => v2().todayQuestion(requireUid(request))));
+export const submitAnswer = onCall(v2Options, (request) =>
+  handle(async () => {
+    const data = input(request);
+    return v2().submitAnswer(requireUid(request), { dateKey: data.dateKey, text: data.text });
+  }),
+);
+export const checkIn = onCall(v2Options, (request) => handle(async () => v2().checkIn(requireUid(request))));
+export const getStreak = onCall(v2Options, (request) => handle(async () => v2().streak(requireUid(request))));

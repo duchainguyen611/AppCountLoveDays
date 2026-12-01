@@ -4,6 +4,7 @@ import SwiftUI
 struct AppearanceSettingsView: View {
     @Environment(ThemeStore.self) private var themeStore
     @Environment(\.palette) private var palette
+    @AppStorage("special.enabled") private var specialModeEnabled = true
 
     var body: some View {
         @Bindable var store = themeStore
@@ -27,6 +28,12 @@ struct AppearanceSettingsView: View {
                 if themeStore.isAppearanceLockedByTheme {
                     Text("settings.appearance.lockedByTheme")
                 }
+            }
+
+            Section {
+                Toggle("special.toggle", isOn: $specialModeEnabled)
+            } footer: {
+                Text("special.footer")
             }
         }
         .odScreenBackground()

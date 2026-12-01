@@ -118,6 +118,26 @@ describe("interactions", () => {
   });
 });
 
+describe("V2 secrecy", () => {
+  it("letter bodies and private answers are never client-readable; sealed letters readable by the two parties", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      await setDoc(doc(db, "couples/c1/loveLetters/l1"), { authorId: A, recipientId: B, status: "sealed", openMode: "date", openOn: "2027-01-01" });
+      await setDoc(doc(db, "letterBodies/l1"), { coupleId: "c1", body: "secret" });
+      await setDoc(doc(db, "privateAnswers/c1_2026-12-01_alice"), { text: "secret" });
+      await setDoc(doc(db, "couples/c1/questionSessions/2026-12-01"), { questionId: 1, answeredBy: [A], revealed: false });
+    });
+    await assertSucceeds(getDoc(doc(fs(B), "couples/c1/loveLetters/l1")));
+    await assertFails(getDoc(doc(fs(C), "couples/c1/loveLetters/l1")));
+    await assertFails(getDoc(doc(fs(B), "letterBodies/l1")));
+    await assertFails(getDoc(doc(fs(A), "letterBodies/l1")));
+    await assertFails(getDoc(doc(fs(B), "privateAnswers/c1_2026-12-01_alice")));
+    await assertSucceeds(getDoc(doc(fs(B), "couples/c1/questionSessions/2026-12-01")));
+    await assertFails(updateDoc(doc(fs(B), "couples/c1/questionSessions/2026-12-01"), { revealed: true }));
+    await assertFails(setDoc(doc(fs(A), "couples/c1/checkIns/2026-12-01"), { members: [A, B] }));
+  });
+});
+
 describe("media metadata and files", () => {
   const meta = (uid: string, id: string) => ({
     uploaderId: uid, storagePath: `couples/c1/media/${id}/original`, mimeType: "image/jpeg", sizeBytes: 1000, status: "pending", createdAt: now(),

@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { FieldValue, Timestamp, type DocumentData, type Firestore } from "firebase-admin/firestore";
+import { FieldValue, Timestamp, type DocumentData, type Firestore, type Query } from "firebase-admin/firestore";
 
 /** Minimal path-based document access used by the V2 services (reads before writes, like Firestore). */
 export interface DocTx {
@@ -87,7 +87,7 @@ export class FirestoreDocStore implements DocStore {
           return snap.exists ? (toPlain(snap.data()!) as T) : null;
         },
         query: async <T>(collectionPath: string, filters: Array<[string, unknown]>) => {
-          let q: FirebaseFirestore.Query = db.collection(collectionPath);
+          let q: Query = db.collection(collectionPath);
           for (const [k, v] of filters) q = q.where(k, "==", v);
           const snap = await t.get(q.limit(500));
           return snap.docs.map((d) => ({ id: d.id, doc: toPlain(d.data()) as T }));

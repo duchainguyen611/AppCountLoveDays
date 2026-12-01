@@ -36,6 +36,9 @@ struct UsView: View {
                             interactionsCard(isPaired: content.isPaired)
                         }
                         goalsCard
+                        if FeatureFlags.isVisible(.loveLetter) {
+                            MoreTogetherSection(container: container)
+                        }
                         if FeatureFlags.isVisible(.inbox) {
                             NavigationLink {
                                 InboxView(items: content.inbox)

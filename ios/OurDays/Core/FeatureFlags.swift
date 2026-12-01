@@ -21,10 +21,8 @@ enum Feature: CaseIterable {
 enum FeatureFlags {
     static func isEnabled(_ feature: Feature) -> Bool {
         switch feature {
-        case .pairing, .localNotifications, .memoryEditor, .eventEditor, .goalEditor, .journal, .interactionsBackend, .inbox, .mediaUpload:
+        case .pairing, .localNotifications, .memoryEditor, .eventEditor, .goalEditor, .journal, .interactionsBackend, .inbox, .mediaUpload, .loveLetter:
             true
-        case .loveLetter:
-            false
         }
     }
 
@@ -38,6 +36,6 @@ enum FeatureFlags {
 
     /// Whether an entry point for `feature` should be rendered at all.
     static func isVisible(_ feature: Feature) -> Bool {
-        isEnabled(feature) || (showsUnfinishedFeatures && feature != .loveLetter)
+        isEnabled(feature) || showsUnfinishedFeatures
     }
 }
