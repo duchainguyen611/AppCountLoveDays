@@ -99,7 +99,7 @@ struct MemoryEditorView: View {
 
     var body: some View {
         EditorChrome(
-            titleKey: existing == nil ? (draft.type == .journal ? "create.journal" : "create.memory") : "editor.edit",
+            titleKey: existing == nil ? (draft.type == .journal ? LocalizedStringKey("create.journal") : LocalizedStringKey("create.memory")) : LocalizedStringKey("editor.edit"),
             canSave: draft.isValid, hasChanges: draft != initial || !pickedItems.isEmpty, isSaving: isSaving, errorKey: errorKey, onSave: save
         ) {
             Section {

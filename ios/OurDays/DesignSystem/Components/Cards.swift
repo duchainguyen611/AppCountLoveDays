@@ -20,7 +20,7 @@ struct CountdownCard: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(title)
+                title
                     .font(.odCardTitle)
                     .foregroundStyle(palette.textPrimary)
                 Text(date.displayString)
